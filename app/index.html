@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Lembar KKA – Penyusun Kertas Kerja Audit</title>
+<meta name="claude:search" content="Aplikasi penyusun Kertas Kerja Audit (KKA) berbahasa Indonesia untuk auditor APIP. Pengguna masuk dengan NIP, mengisi kondisi, kriteria, sebab, akibat, dan rekomendasi, lalu memeriksa KKA dan menghasilkan DTHA, LHA, routing slip, dan nota dinas. Tampilan bersih bergaya aplikasi bawaan; memakai data contoh fiktif.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--tx:#1d1d1f;--mu:#6e6e73;--ln:#d2d2d7;--ac:#0a64d6;--ac2:#e8f1fc;--ok:#1a7f37;--no:#c62828;--wn:#9a6700;--wnb:#fff8e1}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--tx:#f5f5f7;--mu:#a1a1a6;--ln:#38383a;--ac:#4c9cff;--ac2:#10233b;--ok:#4cc26a;--no:#ff6b6b;--wn:#e3b341;--wnb:#2a2210}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ln);background:var(--card);cursor:pointer}
+button.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+button.g{border:0;background:transparent;color:var(--ac)}
+button.d{color:var(--no)}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--card)}
+textarea{min-height:96px;resize:vertical}
+label{display:block;font-size:14px;color:var(--mu);margin:14px 0 6px}
+h1{font-size:28px;margin:0 0 6px}h2{font-size:21px;margin:0 0 10px}h3{font-size:17px;margin:18px 0 6px}
+.card{background:var(--card);border-radius:16px;padding:20px;margin-bottom:16px;border:1px solid var(--ln)}
+.mu{color:var(--mu);font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 180px}.row.f>*{flex:0 0 auto}
+.err{color:var(--no);font-size:14px;margin-top:8px}.okc{color:var(--ok)}
+.note{background:var(--wnb);color:var(--wn);border-radius:12px;padding:10px 14px;font-size:14px;margin:10px 0}
+#login{max-width:420px;margin:8vh auto;padding:0 16px}
+#app{display:none}
+header.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--ln);padding:10px 16px;display:flex;align-items:center;gap:12px}
+header.top b{font-size:17px;flex:1}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:var(--bg);scrollbar-width:thin}
+nav button{flex:0 0 auto;border-radius:999px;min-height:40px}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:960px;margin:0 auto;padding:12px 16px 80px}
+.chk{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:15px}.chk:last-child{border:0}
+.badge{display:inline-block;min-width:22px;font-weight:700}
+.doc{background:#fff;color:#000;font:12pt/1.45 Arial,Helvetica,sans-serif;padding:28px;border-radius:12px;border:1px solid var(--ln);overflow-x:auto}
+.doc *{font-style:normal}
+.doc h4{text-align:center;margin:0 0 4px;font-size:12pt}.doc p{margin:6px 0;text-align:justify}.doc .i1{margin-left:22px}.doc .i2{margin-left:44px}
+.doc table{border-collapse:collapse;width:100%;margin:8px 0;font-size:11pt}.doc td,.doc th{border:1px solid #000;padding:4px 6px;vertical-align:top;text-align:left}.doc th{background:#d9d9d9}
+.doc .sm{font-size:9pt}.doc .hg{display:flex;gap:6px;text-align:justify}.doc .hg>span:first-child{flex:0 0 28px}.doc .hg>span:last-child{flex:1;text-align:justify}.doc .hg.t>span:last-child{text-align:left}.doc .hg.l1{margin-left:22px}.doc .hg.l2{margin-left:44px}.doc .hg.l3{margin-left:70px}.doc .hg>span.w{flex:0 0 24px}
+.list button.it{display:block;width:100%;text-align:left;margin-bottom:8px;padding:12px 14px;height:auto}
+.kr{border:1px solid var(--ln);border-radius:12px;padding:12px;margin:10px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.stat{font-size:30px;font-weight:700}
+table.t{border-collapse:collapse;width:100%;font-size:14px}table.t td,table.t th{border-bottom:1px solid var(--ln);padding:8px;text-align:left;vertical-align:top}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <div class="card">
+    <h1>Lembar KKA</h1>
+    <p class="mu">Susun Kertas Kerja Audit, DTHA, LHA, routing slip, dan nota dinas dalam satu tempat.</p>
+    <div id="lg">
+      <label for="nip">NIP</label>
+      <input id="nip" inputmode="numeric" autocomplete="username" placeholder="18 digit NIP" maxlength="18">
+      <label for="pw">Kata sandi</label>
+      <input id="pw" type="password" autocomplete="current-password">
+      <div id="lerr" class="err" role="alert"></div>
+      <div class="row" style="margin-top:16px"><button class="p" id="btnLogin">Masuk</button></div>
+      <div class="row f" style="margin-top:8px"><button class="g" id="toForgot">Lupa kata sandi</button><button class="g" id="toReg">Buat akun</button></div>
+      <p class="mu">Contoh: NIP 198001012005011001 (fiktif), kata sandi 123.</p>
+    </div>
+    <div id="fg" style="display:none">
+      <h2>Lupa kata sandi</h2>
+      <label for="fnip">NIP</label><input id="fnip" inputmode="numeric" maxlength="18">
+      <div id="ferr" class="err" role="alert"></div><div id="fok" class="okc" role="status"></div>
+      <div class="row" style="margin-top:16px"><button class="p" id="btnForgot">Kirim tautan ke email</button><button id="back1">Kembali</button></div>
+      <div class="note">Mode contoh: aplikasi ini belum memiliki server surat, jadi tidak ada email yang benar-benar terkirim. Untuk memakai fitur ini sungguhan, diperlukan layanan pengirim email.</div>
+    </div>
+    <div id="rg" style="display:none">
+      <h2>Buat akun</h2>
+      <label for="rnip">NIP (18 digit)</label><input id="rnip" inputmode="numeric" maxlength="18">
+      <label for="rname">Nama</label><input id="rname">
+      <label for="rmail">Alamat email</label><input id="rmail" type="email">
+      <div id="rerr" class="err" role="alert"></div>
+      <div class="row" style="margin-top:16px"><button class="p" id="btnReg">Buat akun</button><button id="back2">Kembali</button></div>
+      <p class="mu">Kata sandi awal: 123. Segera ganti setelah masuk.</p>
+    </div>
+  </div>
+  <p class="mu" style="text-align:center">Aplikasi contoh. Akun disimpan di peramban ini saja dan tidak diamankan seperti sistem sungguhan; jangan memakai kata sandi asli.</p>
+</section>
+
+<div id="app">
+  <header class="top"><b>Lembar KKA</b><span class="mu" id="who"></span><button id="btnOut">Keluar</button></header>
+  <nav id="nav"></nav>
+  <main id="view"></main>
+</div>
+
+<script>
+const SEED = {"meta": {"app": "Lembar KKA", "auditi": "Direktorat Pengelolaan Contoh", "e1": "Direktorat Jenderal Contoh", "kementerian": "Kementerian Contoh", "alamat": "Jalan Contoh Nomor 1, Jakarta (alamat fiktif)", "tahun": "2026", "st_no": "ST-000/IJ/2026", "st_tgl": "5 Januari 2026", "pka": "PKA-000/IJ/2026", "kartu": "KP-000/IJ/2026", "sasaran": "Efektivitas penerapan sistem pengendalian intern pada Direktorat Pengelolaan Contoh", "periode": "1 Januari sampai dengan 31 Desember 2025", "tanggal_susun": "10 Februari 2026", "disusun": "Siti Rahma (auditor fiktif)", "direviu": "Andi Wijaya (ketua tim fiktif)", "tim": {"dalnis": "Dewi Lestari (pengendali teknis fiktif)", "ketua": "Andi Wijaya (ketua tim fiktif)", "anggota": ["Siti Rahma (auditor fiktif)", "Rudi Hartono (auditor fiktif)"]}, "inspektur": {"jabatan": "Inspektur I", "nama": "Hendra Gunawan (fiktif)", "nip": "197501012000121001 (NIP fiktif)"}, "irjen": {"jabatan": "Inspektur Jenderal", "nama": "Maya Anggraini (fiktif)", "nip": "197001012000032001 (NIP fiktif)"}, "kepala_e1": "Direktur Jenderal Contoh", "alamat_e1": "Jakarta", "lha_no": "LHA-000/IJ/2026 (nomor MERAPI fiktif)", "lha_tgl": "Maret 2026", "waktu": "Pelaksanaan audit selama 20 hari kerja, tanggal 12 Januari sampai dengan 6 Februari 2026.", "dasar": "Surat Tugas Inspektur Jenderal Nomor ST-000/IJ/2026 tanggal 5 Januari 2026 (nomor fiktif).", "tujuan_audit": "Menilai efektivitas penerapan sistem pengendalian intern pada Direktorat Pengelolaan Contoh.", "ruang": "Penerapan unsur lingkungan pengendalian, penilaian risiko, dan pemantauan pada periode 1 Januari sampai dengan 31 Desember 2025.", "standar": "Standar Audit Intern Pemerintah Indonesia yang berlaku. [wajib diverifikasi ke naskah resmi]", "metode": "Penelaahan dokumen, wawancara, dan analisis data kepegawaian, manajemen risiko, serta tindak lanjut.", "tanggung_jawab": "Kepala Direktorat bertanggung jawab atas kebenaran data dan informasi yang disampaikan kepada tim audit. Tim audit bertanggung jawab atas simpulan yang diberikan.", "uraian": "Direktorat Pengelolaan Contoh merupakan unit kerja pada Direktorat Jenderal Contoh yang melaksanakan fungsi pengelolaan. Uraian singkat berisi dasar pembentukan, tugas dan fungsi, pelaksanaan program prioritas, serta realisasi kegiatan dan keuangan. (Isi dengan data auditi sebenarnya.)", "capaian": "Pada periode yang diaudit tidak ditemukan kegiatan yang memenuhi kaidah capaian kinerja untuk dilaporkan dalam contoh ini.", "hal_lain": "Tidak ada hal lain yang perlu diperhatikan dalam contoh ini.", "tl_rows": [["LHA-000/IJ/2025 tanggal 15 Maret 2025", "6", "12", "-", "5", "4", "3", "-", "-", "4", "3", "-"]], "tl_cols_note": "Kolom: Nomor dan tanggal LHA; Jumlah (Temuan, Rekomendasi, KN Rp); Progres (Tuntas, Dalam Proses, Belum Ditindaklanjuti, KN Rp); Sisa (Temuan, Dalam Proses, Belum Ditindaklanjuti, KN Rp).", "routing": [["Penyusunan konsep laporan oleh ketua tim", "Ketua Tim"], ["Reviu konsep oleh pengendali teknis", "Pengendali Teknis"], ["Perbaikan konsep berdasarkan hasil reviu", "Ketua Tim"], ["Penelaahan oleh Inspektur", "Inspektur"], ["Penyampaian kepada Inspektur Jenderal", "Inspektur"], ["Arahan Inspektur Jenderal", "Inspektur Jenderal"], ["Penandatanganan laporan", "Inspektur Jenderal"], ["Pemberian nomor laporan", "Sekretariat"], ["Pendistribusian laporan", "Sekretariat"]], "catatan": "CONTOH – belum diverifikasi ke naskah resmi"}, "kka": [{"id": "kka1", "no": "KKA-01/2026", "kode": "Kel. 2 Kelemahan sistem pengendalian intern", "judul": "Direktorat Pengelolaan Contoh belum menyusun rencana pengembangan kompetensi pegawai sebagai bagian dari kebijakan pembinaan sumber daya manusia pada lingkungan pengendalian.", "pengantar1": "Lingkungan pengendalian merupakan unsur pertama sistem pengendalian intern pemerintah dan menjadi dasar bagi unsur-unsur lainnya. Pimpinan instansi pemerintah berkewajiban menciptakan dan memelihara lingkungan tersebut, antara lain melalui kebijakan yang baik mengenai pembinaan sumber daya manusia. Kebijakan itu mencakup perencanaan pengembangan kompetensi agar pegawai mampu melaksanakan tugas dan fungsinya.", "pengantar2": "Berdasarkan penelaahan dokumen kepegawaian dan wawancara dengan pengelola kepegawaian, tidak ditemukan dokumen rencana pengembangan kompetensi pegawai. Pelatihan yang diikuti pegawai hanya bersumber dari tawaran pihak luar dan jumlahnya sangat terbatas. Dengan demikian, kebijakan pembinaan sumber daya manusia pada Direktorat Pengelolaan Contoh belum dilaksanakan secara terencana.", "tujuan": {"status": "belum dilaksanakan", "teks": "Tujuan penyusunan rencana pengembangan kompetensi pegawai adalah memastikan seluruh pegawai memperoleh kesempatan pengembangan yang sesuai dengan kebutuhan tugas dan fungsi unit kerjanya. Kegiatan ini belum dilaksanakan."}, "pj": {"jabatan": "Direktur Pengelolaan Contoh", "nama": "Budi Santoso (nama fiktif)", "nip": "198001012005011001 (NIP fiktif)"}, "data_intro": "Data keikutsertaan pegawai dalam pelatihan selama periode yang diaudit disajikan pada Tabel 1.", "data_judul": "Tabel 1. Keikutsertaan Pegawai dalam Pelatihan Tahun 2025", "data_table": {"cols": ["No", "Unit Kerja", "Jumlah Pegawai", "Pegawai yang Mengikuti Pelatihan", "Persentase (%)"], "rows": [["1", "Subdirektorat Perencanaan", "12", "3", "25,0"], ["2", "Subdirektorat Pelaksanaan", "10", "0", "0,0"], ["3", "Subdirektorat Evaluasi", "14", "2", "14,3"], ["4", "Subbagian Umum", "9", "1", "11,1"], ["", "Jumlah", "45", "6", "13,3"]]}, "data_sumber": "Sumber: data kepegawaian Direktorat Pengelolaan Contoh (data fiktif untuk contoh).", "kelemahan_intro": "Hasil analisis atas data tersebut menunjukkan perbedaan antara kondisi dan ketentuan sebagai berikut.", "seharusnya": "Pimpinan instansi menciptakan dan memelihara lingkungan pengendalian melalui kebijakan pembinaan sumber daya manusia yang direncanakan.", "kenyataannya": "Direktorat tidak memiliki rencana pengembangan kompetensi pegawai. Dari 45 pegawai, hanya 6 pegawai (13,3%) yang mengikuti pelatihan, dan Subdirektorat Pelaksanaan tidak mengirimkan satu pun pegawai.", "simpulan": "Dengan demikian, Direktorat Pengelolaan Contoh belum menyusun rencana pengembangan kompetensi pegawai sebagai bagian dari kebijakan pembinaan sumber daya manusia.", "kriteria": [{"jenis": "pp", "nomor_tahun": "Peraturan Pemerintah Nomor 60 Tahun 2008", "tentang": "Sistem Pengendalian Intern Pemerintah", "butir": [{"pasal": "Pasal 4", "ayat": "Tanpa ayat", "bunyi": "Pimpinan Instansi Pemerintah wajib menciptakan dan memelihara lingkungan pengendalian yang menimbulkan perilaku positif dan kondusif untuk penerapan Sistem Pengendalian Intern dalam lingkungan kerjanya, melalui:\na.\tpenegakan integritas dan nilai etika;\nb.\tkomitmen terhadap kompetensi;\nc.\tkepemimpinan yang kondusif;\nd.\tpembentukan struktur organisasi yang sesuai dengan kebutuhan;\ne.\tpendelegasian wewenang dan tanggung jawab yang tepat;\nf.\tpenyusunan dan penerapan kebijakan yang sehat tentang pembinaan sumber daya manusia;\ng.\tperwujudan peran aparat pengawasan intern pemerintah yang efektif; dan\nh.\thubungan kerja yang baik dengan instansi pemerintah terkait.\n[Disusun dari ringkasan, belum diverifikasi: samakan dengan naskah resmi. Huruf yang dilanggar: f.]"}]}], "sebab": "Pimpinan Direktorat belum menetapkan pengembangan kompetensi pegawai sebagai prioritas dan belum menugaskan unit atau pejabat yang bertanggung jawab menyusun kebutuhan pelatihan. (Analisis tim audit; perlu dikonfirmasi lewat wawancara.)", "akibat": "Pegawai berpotensi tidak memiliki kompetensi yang sesuai kebutuhan tugas sehingga pelaksanaan kegiatan Direktorat tidak mencapai mutu yang diharapkan, dan kesempatan pengembangan tidak terdistribusi secara adil antarunit.", "tanggapan": "Belum diperoleh. Tanggapan auditi dicantumkan setelah pembahasan temuan dalam pembicaraan akhir.", "rekomendasi": ["Memerintahkan Direktur Pengelolaan Contoh agar menetapkan penanggung jawab penyusunan rencana pengembangan kompetensi pegawai.", "Memerintahkan Direktur Pengelolaan Contoh agar menyusun dan menetapkan rencana pengembangan kompetensi pegawai berdasarkan analisis kebutuhan setiap unit kerja."]}, {"id": "kka2", "no": "KKA-02/2026", "kode": "Kel. 2 Kelemahan sistem pengendalian intern", "judul": "Direktorat Pengelolaan Contoh belum mengidentifikasi dan menganalisis risiko atas seluruh kegiatan prioritas sehingga register risiko tidak tersedia pada sebagian kegiatan.", "pengantar1": "Penilaian risiko merupakan unsur kedua sistem pengendalian intern pemerintah. Pimpinan instansi pemerintah wajib melakukan penilaian risiko yang terdiri atas identifikasi risiko dan analisis risiko. Hasil penilaian itu menjadi dasar penentuan kegiatan pengendalian yang tepat.", "pengantar2": "Penelaahan atas delapan kegiatan prioritas menunjukkan bahwa hanya tiga kegiatan yang memiliki register risiko. Lima kegiatan lainnya tidak memiliki dokumen identifikasi maupun analisis risiko. Dengan demikian, penilaian risiko pada Direktorat Pengelolaan Contoh belum dilaksanakan atas seluruh kegiatan prioritas.", "tujuan": {"status": "telah dilaksanakan sebagian", "teks": "Tujuan penyusunan register risiko adalah mengidentifikasi dan menganalisis risiko yang dapat menghambat pencapaian tujuan kegiatan prioritas. Kegiatan ini baru dilaksanakan pada tiga dari delapan kegiatan prioritas."}, "pj": {"jabatan": "Direktur Pengelolaan Contoh", "nama": "Budi Santoso (nama fiktif)", "nip": "198001012005011001 (NIP fiktif)"}, "data_intro": "Status register risiko atas kegiatan prioritas Direktorat disajikan pada Tabel 2.", "data_judul": "Tabel 2. Status Register Risiko Kegiatan Prioritas Tahun 2025", "data_table": {"cols": ["No", "Kegiatan Prioritas", "Register Risiko"], "rows": [["1", "Penyusunan rencana kerja", "Ada"], ["2", "Pengelolaan anggaran", "Tidak ada"], ["3", "Pelaksanaan kegiatan fisik", "Tidak ada"], ["4", "Pengadaan barang dan jasa", "Ada"], ["5", "Pengelolaan aset", "Tidak ada"], ["6", "Pelaporan kinerja", "Ada"], ["7", "Layanan kepada pemangku kepentingan", "Tidak ada"], ["8", "Pemantauan dan evaluasi", "Tidak ada"], ["", "Kegiatan yang memiliki register risiko", "3 dari 8 (37,5%)"]]}, "data_sumber": "Sumber: dokumen manajemen risiko Direktorat Pengelolaan Contoh (data fiktif untuk contoh).", "kelemahan_intro": "Hasil analisis atas data tersebut menunjukkan perbedaan antara kondisi dan ketentuan sebagai berikut.", "seharusnya": "Pimpinan melakukan penilaian risiko yang terdiri atas identifikasi dan analisis risiko atas seluruh kegiatan prioritas.", "kenyataannya": "Register risiko hanya tersedia pada 3 dari 8 kegiatan prioritas (37,5%). Kegiatan pengelolaan anggaran, pelaksanaan kegiatan fisik, pengelolaan aset, layanan, serta pemantauan dan evaluasi tidak memiliki register risiko.", "simpulan": "Dengan demikian, Direktorat Pengelolaan Contoh belum mengidentifikasi dan menganalisis risiko atas seluruh kegiatan prioritas.", "kriteria": [{"jenis": "pp", "nomor_tahun": "Peraturan Pemerintah Nomor 60 Tahun 2008", "tentang": "Sistem Pengendalian Intern Pemerintah", "butir": [{"pasal": "Pasal 13", "ayat": "Ayat (1)", "bunyi": "Pimpinan Instansi Pemerintah wajib melakukan penilaian risiko. [Belum diverifikasi: samakan dengan naskah resmi]"}, {"pasal": "Pasal 13", "ayat": "Ayat (2)", "bunyi": "Penilaian risiko terdiri atas identifikasi risiko dan analisis risiko. [Belum diverifikasi: samakan dengan naskah resmi]"}]}], "sebab": "Direktorat belum memiliki pedoman internal dan pejabat penanggung jawab manajemen risiko, serta pimpinan belum memandang penilaian risiko sebagai bagian dari perencanaan kegiatan. (Analisis tim audit; perlu dikonfirmasi lewat wawancara.)", "akibat": "Risiko yang dapat menghambat pencapaian tujuan kegiatan berpotensi tidak terdeteksi sehingga kegiatan pengendalian tidak diarahkan pada risiko yang paling berpengaruh.", "tanggapan": "Belum diperoleh. Tanggapan auditi dicantumkan setelah pembahasan temuan dalam pembicaraan akhir.", "rekomendasi": ["Memerintahkan Direktur Pengelolaan Contoh agar menetapkan pejabat penanggung jawab manajemen risiko.", "Memerintahkan Direktur Pengelolaan Contoh agar menyusun register risiko untuk lima kegiatan prioritas yang belum memilikinya."]}, {"id": "kka3", "no": "KKA-03/2026", "kode": "Kel. 1 Ketidakpatuhan terhadap peraturan", "judul": "Direktorat Pengelolaan Contoh belum menindaklanjuti sebagian rekomendasi hasil audit tahun sebelumnya sesuai batas waktu yang ditentukan.", "pengantar1": "Pemantauan merupakan unsur kelima sistem pengendalian intern pemerintah dan mencakup penyelesaian tindak lanjut atas rekomendasi hasil audit. Pimpinan instansi bertanggung jawab memastikan setiap rekomendasi diselesaikan secara tepat dan tepat waktu. Penyelesaian tersebut menjadi bukti bahwa kelemahan yang ditemukan telah diperbaiki.", "pengantar2": "Penelaahan atas laporan hasil audit tahun sebelumnya menunjukkan bahwa dari 12 rekomendasi, hanya 5 rekomendasi yang telah tuntas. Empat rekomendasi masih dalam proses dan tiga rekomendasi belum ditindaklanjuti. Dengan demikian, pemantauan tindak lanjut pada Direktorat Pengelolaan Contoh belum menjamin seluruh rekomendasi diselesaikan.", "tujuan": {"status": "telah dilaksanakan sebagian", "teks": "Tujuan tindak lanjut adalah memastikan kelemahan hasil audit sebelumnya diperbaiki. Kegiatan ini baru menyelesaikan 5 dari 12 rekomendasi."}, "pj": {"jabatan": "Direktur Pengelolaan Contoh", "nama": "Budi Santoso (nama fiktif)", "nip": "198001012005011001 (NIP fiktif)"}, "data_intro": "Perkembangan tindak lanjut atas laporan hasil audit tahun sebelumnya disajikan pada Tabel 3.", "data_judul": "Tabel 3. Perkembangan Tindak Lanjut Hasil Audit Tahun Sebelumnya", "data_table": {"cols": ["Nomor dan Tanggal LHA", "Jumlah Temuan", "Jumlah Rekomendasi", "Tuntas", "Dalam Proses", "Belum Ditindaklanjuti"], "rows": [["LHA-000/IJ/2025 tanggal 15 Maret 2025", "6", "12", "5", "4", "3"]]}, "data_sumber": "Sumber: pemantauan tindak lanjut Inspektorat dan Direktorat Pengelolaan Contoh (data fiktif untuk contoh).", "kelemahan_intro": "Hasil analisis atas data tersebut menunjukkan perbedaan antara kondisi dan ketentuan sebagai berikut.", "seharusnya": "Pimpinan menindaklanjuti seluruh rekomendasi hasil audit dan menyelesaikannya dalam batas waktu yang ditentukan.", "kenyataannya": "Dari 12 rekomendasi, 5 rekomendasi tuntas, 4 rekomendasi dalam proses, dan 3 rekomendasi belum ditindaklanjuti. Sebanyak 7 rekomendasi (58,3%) belum tuntas.", "simpulan": "Dengan demikian, Direktorat Pengelolaan Contoh belum menindaklanjuti sebagian rekomendasi hasil audit tahun sebelumnya sesuai batas waktu yang ditentukan.", "kriteria": [{"jenis": "uu", "nomor_tahun": "Undang-Undang Nomor 1 Tahun 2004", "tentang": "Perbendaharaan Negara", "butir": [{"pasal": "Pasal 58", "ayat": "Ayat (1)", "bunyi": "Presiden selaku Kepala Pemerintahan mengatur dan menyelenggarakan sistem pengendalian intern di lingkungan pemerintahan secara menyeluruh untuk meningkatkan kinerja, transparansi, dan akuntabilitas pengelolaan keuangan negara. [Belum diverifikasi: samakan dengan naskah resmi]"}]}, {"jenis": "pp", "nomor_tahun": "Peraturan Pemerintah Nomor 60 Tahun 2008", "tentang": "Sistem Pengendalian Intern Pemerintah", "butir": [{"pasal": "Pasal 43", "ayat": "Ayat (1)", "bunyi": "Pemantauan sistem pengendalian intern dilaksanakan melalui pemantauan berkelanjutan, evaluasi terpisah, dan tindak lanjut rekomendasi hasil audit dan reviu lainnya. [Belum diverifikasi: nomor pasal dan ayat perlu dicek ke naskah resmi]"}]}], "sebab": "Direktorat belum memiliki mekanisme internal yang menetapkan penanggung jawab dan tenggat tindak lanjut untuk setiap rekomendasi serta belum memantau kemajuannya secara berkala. (Analisis tim audit; perlu dikonfirmasi lewat wawancara.)", "akibat": "Kelemahan yang telah ditemukan pada audit sebelumnya berpotensi terulang dan tetap menghambat pencapaian tujuan Direktorat.", "tanggapan": "Belum diperoleh. Tanggapan auditi dicantumkan setelah pembahasan temuan dalam pembicaraan akhir.", "rekomendasi": ["Memerintahkan Direktur Pengelolaan Contoh agar menetapkan penanggung jawab dan tenggat penyelesaian untuk setiap rekomendasi yang belum tuntas.", "Memerintahkan Direktur Pengelolaan Contoh agar melaporkan kemajuan tindak lanjut kepada Inspektorat setiap bulan sampai seluruh rekomendasi tuntas."]}]};
+const HIER = [["uud","Undang-Undang Dasar Negara Republik Indonesia Tahun 1945"],["tap","Ketetapan Majelis Permusyawaratan Rakyat"],["uu","Undang-Undang/Peraturan Pemerintah Pengganti Undang-Undang"],["pp","Peraturan Pemerintah"],["perpres","Peraturan Presiden"],["perdaprov","Peraturan Daerah Provinsi"],["perdakab","Peraturan Daerah Kabupaten/Kota"],["permen","Peraturan Menteri (Pasal 8 UU 12/2011)"],["perlem","Peraturan Lembaga/Badan/Komisi (Pasal 8 UU 12/2011)"],["lain","Peraturan lainnya (Pasal 8 UU 12/2011)"]];
+const RANK = Object.fromEntries(HIER.map((h,i)=>[h[0],i+1]));
+const JNAME = {uud:"",tap:"Ketetapan MPR",uu:"Undang-Undang",pp:"Peraturan Pemerintah",perpres:"Peraturan Presiden",perdaprov:"Peraturan Daerah Provinsi",perdakab:"Peraturan Daerah Kabupaten/Kota",permen:"Peraturan Menteri",perlem:"Peraturan Lembaga",lain:"Peraturan"};
+const TABS = [["home","Ringkasan"],["tugas","Penugasan"],["kka","KKA"],["dtha","DTHA"],["lha","LHA"],["rs","Routing Slip"],["nd","Nota Dinas"],["guide","Panduan"],["fp","Final Project"]];
+
+let mem = {};
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}};
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nl = s => esc(s).replace(/\n/g,"<br>");
+
+// ---------- state ----------
+let users = JSON.parse(store.get("lkka_users")||"null") || {"198001012005011001":{name:"Auditor Contoh",email:"auditor.contoh@example.id",pass:"123"}};
+let S = JSON.parse(store.get("lkka_data")||"null") || {meta:SEED.meta,kka:SEED.kka,fp:{},gap:[],bonus:{repo:false,uji:false}};
+let cur = null, tab = "home", ed = null;
+const save = () => { store.set("lkka_data",JSON.stringify(S)); store.set("lkka_users",JSON.stringify(users)); };
+
+// ---------- login ----------
+const show = id => ["lg","fg","rg"].forEach(x=>$(x).style.display = x===id?"":"none");
+$("toForgot").onclick=()=>show("fg"); $("toReg").onclick=()=>show("rg"); $("back1").onclick=$("back2").onclick=()=>show("lg");
+const digits = s => (s||"").replace(/\D/g,"");
+$("btnLogin").onclick=()=>{
+  const n=digits($("nip").value), u=users[n];
+  if(n.length!==18){$("lerr").textContent="NIP harus 18 digit angka. Periksa kembali NIP Anda.";return}
+  if(!u||u.pass!==$("pw").value){$("lerr").textContent="NIP atau kata sandi tidak cocok. Coba lagi, atau pilih Lupa kata sandi.";return}
+  cur=n; $("lerr").textContent=""; $("login").style.display="none"; $("app").style.display="block"; $("who").textContent=u.name; nav(); render();
+};
+$("pw").onkeydown=e=>{if(e.key==="Enter")$("btnLogin").click()};
+$("btnForgot").onclick=()=>{
+  const n=digits($("fnip").value),u=users[n]; $("ferr").textContent=""; $("fok").textContent="";
+  if(n.length!==18){$("ferr").textContent="NIP harus 18 digit angka.";return}
+  if(!u){$("ferr").textContent="NIP ini belum terdaftar. Buat akun terlebih dahulu.";return}
+  const m=u.email.replace(/^(.).*(@.*)$/,"$1•••$2");
+  $("fok").textContent="Contoh: tautan atur ulang akan dikirim ke "+m+". Tidak ada email yang terkirim pada mode contoh.";
+};
+$("btnReg").onclick=()=>{
+  const n=digits($("rnip").value),nm=$("rname").value.trim(),em=$("rmail").value.trim();
+  if(n.length!==18) return $("rerr").textContent="NIP harus 18 digit angka.";
+  if(!nm) return $("rerr").textContent="Isi nama Anda.";
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return $("rerr").textContent="Alamat email belum benar. Contoh: nama@instansi.go.id";
+  if(users[n]) return $("rerr").textContent="NIP ini sudah terdaftar. Masuk atau pilih Lupa kata sandi.";
+  users[n]={name:nm,email:em,pass:"123"}; save(); $("rerr").textContent=""; $("nip").value=n; show("lg"); $("lerr").textContent="Akun dibuat. Masuk dengan kata sandi 123.";
+};
+$("btnOut").onclick=()=>{cur=null;$("app").style.display="none";$("login").style.display="block";$("pw").value="";show("lg")};
+
+// ---------- nav ----------
+function nav(){ $("nav").innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${t[0]===tab?"on":""}">${t[1]}</button>`).join("");
+  $("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;ed=null;nav();render()}); }
+
+// ---------- checker ----------
+function nipOk(s){return digits(s).length>=18 && /(\d[\s]?){18}/.test(s) }
+function oneSentence(j){ const t=(j||"").trim().replace(/\b(No|Nomor|Pasal|Ayat|Rp|dst|dll|dsb)\./gi,"$1"); return t.length>15 && (t.match(/[.!?](\s|$)/g)||[]).length<=1 }
+const NEG=/\b(tidak|belum|kurang|terlambat|melebihi|tanpa|lemah|keliru|salah|melanggar|lebih|kekurangan|gagal|tidak sesuai|belum sesuai)\b/i;
+function tableRows(k){return (k.data_table&&k.data_table.rows)?k.data_table.rows.length:0}
+function check(k){
+  const r=[], ok=(l,p,w)=>r.push({l,p,w});
+  ok("Judul terdiri atas satu kalimat", oneSentence(k.judul));
+  ok("Judul berkalimat negatif (memuat kata seperti belum, tidak, kurang)", NEG.test(k.judul||""));
+  ok("Pengantar terdiri atas dua paragraf (deduktif, lalu induktif)", !!(k.pengantar1||"").trim() && !!(k.pengantar2||"").trim());
+  ok("Tujuan kegiatan terisi, beserta statusnya (akan, telah, atau belum)", !!(k.tujuan.teks||"").trim() && !!(k.tujuan.status||"").trim());
+  ok("Penanggung jawab lengkap: jabatan, nama, dan NIP 18 digit", !!k.pj.jabatan.trim() && !!k.pj.nama.trim() && nipOk(k.pj.nip));
+  ok("Data disajikan dalam tabel (minimal satu baris)", tableRows(k)>=1);
+  ok("Kelemahan memuat 'Seharusnya' dan 'Kenyataannya'", !!(k.seharusnya||"").trim() && !!(k.kenyataannya||"").trim());
+  const bt=(k.kriteria||[]).flatMap(x=>x.butir);
+  ok("Kriteria terisi dan setiap butir menyebut pasal", bt.length>0 && bt.every(b=>(b.pasal||"").trim()));
+  ok("Setiap butir menyebut ayat (isi 'Tanpa ayat' bila pasal tidak memiliki ayat)", bt.length>0 && bt.every(b=>(b.ayat||"").trim()));
+  const rk=(k.kriteria||[]).map(x=>RANK[x.jenis]||99); ok("Kriteria berurutan menurut hierarki Pasal 7 ayat (1) dan Pasal 8 UU 12/2011", rk.every((v,i)=>i===0||rk[i-1]<=v));
+  ok("Bunyi kriteria sudah berupa kutipan persis (tanpa tanda PARAFRASE)", bt.length>0 && bt.every(b=>!/PARAFRASE|PERLU DIVERIFIKASI/i.test(b.bunyi||"") && (b.bunyi||"").trim()), true);
+  ok("Sebab terisi", !!(k.sebab||"").trim());
+  ok("Akibat terisi", !!(k.akibat||"").trim());
+  ok("Rekomendasi ditujukan kepada pejabat Eselon I dan memuat butir", (k.rekomendasi||[]).filter(x=>x.trim()).length>0);
+  return r;
+}
+const score = k => { const c=check(k).filter(x=>!x.w); return [c.filter(x=>x.p).length,c.length] };
+
+// ---------- documents ----------
+function kkaDoc(k){
+  const M=S.meta, tb=k.data_table;
+  const hdr=`<table><tr><td>Nama Auditi</td><td>${esc(M.auditi)}</td><td>No KKA</td><td>${esc(k.no)}</td></tr><tr><td>Disusun oleh</td><td>${esc(M.disusun)}</td><td>Tanggal</td><td>${esc(M.tanggal_susun)}</td></tr><tr><td>Sasaran Audit</td><td>${esc(M.sasaran)}</td><td>Paraf</td><td></td></tr><tr><td>Direviu oleh</td><td>${esc(M.direviu)}</td><td>Tanggal</td><td></td></tr><tr><td>Masa yang diaudit</td><td>${esc(M.periode)}</td><td>Paraf</td><td></td></tr></table>`;
+  const dt=tb&&tb.cols.length?`<table><tr>${tb.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>${tb.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`:"";
+  const kr=k.kriteria.map((x,i)=>hg(String.fromCharCode(97+i)+".",x.nomor_tahun+" tentang "+x.tentang,1,true)+x.butir.map(b=>bunyiHtml(b.pasal+(b.ayat&&b.ayat.toLowerCase()!=="tanpa ayat"?" "+b.ayat.toLowerCase():""),b.bunyi)).join("")).join("");
+  return `<div class="doc"><h4>${esc(S.meta.kementerian.toUpperCase())}</h4><h4>INSPEKTORAT JENDERAL</h4><h4 style="margin:10px 0">KERTAS KERJA TEMUAN HASIL AUDIT</h4>${hdr}
+<p><b>Judul Temuan: ${esc(k.judul)}</b></p><p><b>1.&nbsp; Kondisi</b></p>
+<p class="i1"><b>a.&nbsp; Pengantar</b></p><p class="i2">${nl(k.pengantar1)}</p><p class="i2">${nl(k.pengantar2)}</p>
+<p class="i1"><b>b.&nbsp; Tujuan Kegiatan</b> (${esc(k.tujuan.status)})</p><p class="i2">${nl(k.tujuan.teks)}</p>
+<p class="i1"><b>c.&nbsp; Penanggung Jawab Kegiatan</b></p><p class="i2">Jabatan: ${esc(k.pj.jabatan)}; Nama: ${esc(k.pj.nama)}; NIP: ${esc(k.pj.nip)}.</p>
+<p class="i1"><b>d.&nbsp; Data</b></p><p class="i2">${nl(k.data_intro)}</p><p class="i2"><b>${esc(k.data_judul)}</b></p>${dt}<p class="sm i2">${esc(k.data_sumber)}</p>
+<p class="i1"><b>e.&nbsp; Kelemahan/Temuan</b></p><p class="i2">${nl(k.kelemahan_intro)}</p><p class="i2"><b>Seharusnya:</b> ${nl(k.seharusnya)}</p><p class="i2"><b>Kenyataannya:</b> ${nl(k.kenyataannya)}</p><p class="i2">${nl(k.simpulan)}</p>
+<p><b>2.&nbsp; Kriteria</b></p><p class="i1">Kriteria disusun menurut hierarki peraturan perundang-undangan pada Pasal 7 ayat (1) dan Pasal 8 Undang-Undang Nomor 12 Tahun 2011.</p>${kr}
+<p><b>3.&nbsp; Sebab</b></p><p class="i1">${nl(k.sebab)}</p><p><b>4.&nbsp; Akibat</b></p><p class="i1">${nl(k.akibat)}</p><p><b>5.&nbsp; Tanggapan Auditi</b></p><p class="i1">${nl(k.tanggapan)}</p>
+<p><b>6.&nbsp; Rekomendasi</b></p><p class="i1">Kepada ${esc(S.meta.kepala_e1)} agar:</p>${k.rekomendasi.map((r,i)=>hg(String.fromCharCode(97+i)+".",r,1,false)).join("")}
+<p class="sm">Kode atribut temuan: ${esc(k.kode)}</p><p class="sm">Catatan penyusun: data fiktif; kriteria wajib diverifikasi ke naskah resmi.</p></div>`;
+}
+function findingBlock(k,n){
+  const kr=k.kriteria.map(x=>`${x.nomor_tahun} tentang ${x.tentang}, ${x.butir.map(b=>b.pasal+(b.ayat&&b.ayat.toLowerCase()!=="tanpa ayat"?" "+b.ayat.toLowerCase():"")).join(", ")}`).join("; ");
+  return hg(n+".","Judul Temuan: "+k.judul,1,true)+`<p class="i2"><b>Kondisi:</b> ${esc(k.pengantar2+" "+k.kenyataannya)}</p><p class="i2"><b>Kriteria:</b> ${esc(kr)}.</p><p class="i2"><b>Sebab:</b> ${esc(k.sebab)}</p><p class="i2"><b>Akibat:</b> ${esc(k.akibat)}</p><p class="i2"><b>Tanggapan Auditi:</b> ${esc(k.tanggapan)}</p><p class="i2"><b>Rekomendasi:</b> Kepada ${esc(S.meta.kepala_e1)} agar ${esc(k.rekomendasi.join(" "))}</p>`;
+}
+const tlTable=()=>`<table><tr><th>No</th><th>Nomor dan Tanggal LHA</th><th>Temuan</th><th>Rekom</th><th>KN (Rp)</th><th>Tuntas</th><th>Dalam Proses</th><th>Belum</th><th>KN (Rp)</th><th>Sisa Temuan</th><th>Sisa Proses</th><th>Sisa Belum</th><th>KN (Rp)</th></tr>${S.meta.tl_rows.map((r,i)=>`<tr><td>${i+1}</td>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`;
+function dthaDoc(){const M=S.meta;return `<div class="doc"><h4>${esc(M.kementerian.toUpperCase())}</h4><h4>INSPEKTORAT JENDERAL</h4><h4 style="margin:10px 0">DAFTAR TEMUAN HASIL AUDIT</h4>
+<p><b>Nama Satker:</b> ${esc(M.auditi)}<br><b>Tahun:</b> ${esc(M.tahun)}<br><b>Surat Tugas:</b> Nomor ${esc(M.st_no)} tanggal ${esc(M.st_tgl)}</p>
+<p>Berdasarkan Surat Tugas tersebut, tim audit telah melaksanakan audit kinerja pada ${esc(M.auditi)}. Hasil audit disajikan menurut kelompok capaian kinerja, temuan kelemahan, perkembangan tindak lanjut, dan hal-hal lain yang perlu diperhatikan.</p>
+<p><b>A.&nbsp; Capaian Kinerja</b></p><p class="i1">${esc(M.capaian)}</p><p><b>B.&nbsp; Temuan Kelemahan</b></p><p class="i1"><b>1.&nbsp; Temuan Kelemahan Tugas dan Fungsi</b></p><p class="i2">Tidak ada temuan pada kelompok ini dalam contoh.</p><p class="i1"><b>2.&nbsp; Temuan Kelemahan Aspek Pendukung</b></p>${S.kka.map((k,i)=>findingBlock(k,i+1)).join("")}
+<p><b>C.&nbsp; Perkembangan Tindak Lanjut Hasil Audit</b></p>${tlTable()}<p><b>D.&nbsp; Hal-hal Lainnya yang Perlu Diperhatikan</b></p><p class="i1">${esc(M.hal_lain)}</p>
+<p>Kepala Satker, ${esc(M.auditi)}</p><p><b>Tim Audit:</b><br>Pengendali Teknis: ${esc(M.tim.dalnis)}<br>Ketua Tim: ${esc(M.tim.ketua)}<br>Anggota Tim: ${esc(M.tim.anggota.join("; "))}</p></div>`}
+function lhaDoc(){const M=S.meta;let n=0;const rek=S.kka.flatMap(k=>k.rekomendasi).map(r=>hg((++n)+".",r,1,false)).join("");
+const sec=[["A.  Dasar Audit","dasar"],["B.  Tujuan dan Sasaran","tujuan_audit"],["C.  Ruang Lingkup","ruang"],["D.  Standar Audit","standar"],["E.  Metode Audit","metode"],["F.  Tanggung Jawab","tanggung_jawab"],["G.  Waktu Pelaksanaan Audit","waktu"]].map(s=>`<p><b>${esc(s[0])}</b></p><p class="i1">${esc(M[s[1]])}</p>`).join("");
+return `<div class="doc"><h4>${esc(M.kementerian.toUpperCase())}</h4><h4>INSPEKTORAT JENDERAL</h4><h4 style="margin:10px 0">LAPORAN HASIL AUDIT KINERJA</h4>
+<p><b>Sasaran Audit:</b> ${esc(M.sasaran)}<br><b>Tahun Audit:</b> ${esc(M.tahun)}<br><b>Nomor:</b> ${esc(M.lha_no)}<br><b>Tanggal:</b> ${esc(M.lha_tgl)}<br><b>Nama Instansi:</b> ${esc(M.auditi)}<br><b>Alamat:</b> ${esc(M.alamat)}<br><b>Unit Eselon I:</b> ${esc(M.e1)}</p>
+<p><b>BAB I&nbsp; SIMPULAN DAN REKOMENDASI</b></p><p><b>A.&nbsp; Simpulan</b></p><p class="i1">Berdasarkan audit yang dilaksanakan, penerapan sistem pengendalian intern pada ${esc(M.auditi)} belum sepenuhnya efektif. Kelemahan ditemukan pada pembinaan sumber daya manusia, penilaian risiko, dan penyelesaian tindak lanjut hasil audit sebelumnya.</p><p><b>B.&nbsp; Rekomendasi</b></p><p class="i1">Kepada ${esc(M.kepala_e1)} agar:</p>${rek}
+<p><b>BAB II&nbsp; PENDAHULUAN</b></p>${sec}<p><b>H.&nbsp; Susunan Tim</b></p><p class="i1">Pengendali Teknis: ${esc(M.tim.dalnis)}<br>Ketua Tim: ${esc(M.tim.ketua)}<br>Anggota: ${esc(M.tim.anggota.join("; "))}</p><p><b>I.&nbsp; Uraian Singkat Auditi</b></p><p class="i1">${esc(M.uraian)}</p>
+<p><b>BAB III&nbsp; HASIL AUDIT</b></p><p><b>A.&nbsp; Capaian Kinerja</b></p><p class="i1">${esc(M.capaian)}</p><p><b>B.&nbsp; Temuan Kelemahan</b></p><p class="i1"><b>1.&nbsp; Temuan Kelemahan Tugas dan Fungsi</b></p><p class="i2">Tidak ada temuan pada kelompok ini dalam contoh.</p><p class="i1"><b>2.&nbsp; Temuan Kelemahan Aspek Pendukung</b></p>${S.kka.map((k,i)=>findingBlock(k,i+1)).join("")}
+<p><b>C.&nbsp; Perkembangan Tindak Lanjut Hasil Audit</b></p>${tlTable()}<p><b>D.&nbsp; Hal-hal Lainnya yang Perlu Diperhatikan</b></p><p class="i1">${esc(M.hal_lain)}</p>
+<p style="text-align:right">Jakarta, ${esc(M.lha_tgl)}<br>Penanggung Jawab,<br>${esc(M.inspektur.jabatan)}<br><br><br><b>${esc(M.inspektur.nama)}</b><br>NIP ${esc(M.inspektur.nip)}</p></div>`}
+function rsDoc(){const M=S.meta;return `<div class="doc"><h4>${esc(M.kementerian.toUpperCase())}</h4><h4>INSPEKTORAT JENDERAL</h4><h4 style="margin:10px 0">LEMBAR KENDALI PROSES PENYUSUNAN SURAT PENGANTAR DAN LAPORAN</h4>
+<p><b>1.&nbsp; Pelaksanaan Audit</b><br>Tim Audit: Pengendali Teknis ${esc(M.tim.dalnis)}; Ketua ${esc(M.tim.ketua)}; Anggota ${esc(M.tim.anggota.join("; "))}<br>No Kartu Penugasan: ${esc(M.kartu)}; ST Nomor ${esc(M.st_no)} tanggal ${esc(M.st_tgl)}</p>
+<p><b>2.&nbsp; Jangka Waktu Audit</b><br>Periode yang diaudit (menurut ST): ${esc(M.periode)}. Realisasi pelaksanaan: ${esc(M.waktu)}</p><p><b>3.&nbsp; Obyek Audit</b><br>Instansi/Bidang: ${esc(M.e1)}; Auditi: ${esc(M.auditi)}; Alamat auditi: ${esc(M.alamat)}</p><p><b>4.&nbsp; Inspektur Wilayah:</b> ${esc(M.inspektur.jabatan)} – ${esc(M.inspektur.nama)}</p>
+<table><tr><th>No</th><th>Jenis Kegiatan</th><th>Mulai</th><th>Selesai</th><th>Jumlah Hari</th><th>Penanggung Jawab (Jabatan)</th><th>Paraf</th></tr>${M.routing.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s[0])}</td><td></td><td></td><td></td><td>${esc(s[1])}</td><td></td></tr>`).join("")}</table><p>Arahan Inspektur Jenderal: ............................................</p></div>`}
+function ndDoc(w){const M=S.meta;const a=w===1?{dari:M.inspektur.jabatan,ke:M.irjen.jabatan,hal:"Penyampaian Laporan Hasil Audit Kinerja pada "+M.auditi,no:"ND-000/IJ/2026 (fiktif)",ttd:[M.inspektur.jabatan,M.inspektur.nama,M.inspektur.nip],body:[`Sehubungan dengan Surat Tugas Nomor ${M.st_no} tanggal ${M.st_tgl}, bersama ini disampaikan konsep Laporan Hasil Audit Kinerja pada ${M.auditi} untuk periode ${M.periode}.`,`Hasil audit memuat ${S.kka.length} temuan: ${S.kka.map(k=>k.judul.replace(/\.$/,"").toLowerCase()).join("; ")}.`,`Mohon arahan Inspektur Jenderal atas konsep laporan tersebut dan persetujuan untuk menyampaikannya kepada ${M.kepala_e1}.`,"Demikian disampaikan, atas perhatian Bapak/Ibu diucapkan terima kasih."]}
+:{dari:M.irjen.jabatan,ke:M.kepala_e1,hal:"Hasil Audit Kinerja pada "+M.auditi,no:"ND-001/IJ/2026 (fiktif)",ttd:[M.irjen.jabatan,M.irjen.nama,M.irjen.nip],body:[`Sesuai Surat Tugas Nomor ${M.st_no} tanggal ${M.st_tgl}, Inspektorat Jenderal telah melaksanakan audit kinerja pada ${M.auditi}. Laporan Hasil Audit terlampir.`,`Atas temuan dalam laporan tersebut, mohon Saudara memerintahkan pimpinan ${M.auditi} untuk melaksanakan seluruh rekomendasi dan menyampaikan hasil tindak lanjutnya kepada Inspektur Jenderal.`,"Demikian disampaikan untuk dilaksanakan."]};
+return `<div class="doc"><h4>${esc(M.kementerian.toUpperCase())}</h4><h4>INSPEKTORAT JENDERAL</h4><h4 style="margin:10px 0 0">NOTA DINAS</h4><h4 style="font-weight:400">Nomor: ${esc(a.no)}</h4><p><b>Yth.&nbsp;:</b> ${esc(a.ke)}<br><b>Dari&nbsp;&nbsp;&nbsp;:</b> ${esc(a.dari)}<br><b>Hal&nbsp;&nbsp;&nbsp;&nbsp;:</b> ${esc(a.hal)}<br><b>Tanggal:</b> ${esc(M.lha_tgl)}<br><b>Sifat&nbsp;&nbsp;:</b> Rahasia<br><b>Lampiran:</b> 1 (satu) berkas</p><hr>${a.body.map(b=>`<p>${esc(b)}</p>`).join("")}<p style="text-align:right">${esc(a.ttd[0])}<br><br><br><b>${esc(a.ttd[1])}</b><br>NIP ${esc(a.ttd[2])}</p><p class="sm">Catatan penyusun: Perirjen P.04/2017 yang terbaca tidak memuat format nota dinas; susunan ini umum dan wajib disesuaikan dengan format resmi Itjen.</p></div>`}
+
+// ---------- views ----------
+const hg=(lab,txt,lv,b)=>`<p class="hg l${lv}${b?" t":""}"><span><b>${lab}</b></span><span>${b?`<b>${esc(txt)}</b>`:esc(txt)}</span></p>`;
+function bunyiHtml(lab,text){const L=text.split('\n');let h=`<p class="i2"><b>${esc(lab)}:</b> ${esc(L[0])}</p>`;L.slice(1).forEach(x=>{if(x.includes('\t')){const[a,b]=x.split('\t');h+=hg(a,b,3,false).replace('<b>'+esc(a)+'</b>',esc(a))}else h+=`<p class="i2 sm">${esc(x)}</p>`});return h}
+const copyBtn = (id,l="Salin teks dokumen") => `<button id="cp_${id}">${l}</button>`;
+function wireCopy(id,el){const b=$("cp_"+id); if(b) b.onclick=async()=>{try{await navigator.clipboard.writeText(el.innerText);b.textContent="Tersalin"}catch(e){b.textContent="Pilih teks lalu salin manual"}}}
+const NOTE_FIKTIF = `<div class="note">Seluruh isi contoh bersifat fiktif. Bunyi kriteria berupa parafrase dan wajib diganti dengan kutipan persis dari naskah resmi sebelum dipakai.</div>`;
+
+function render(){const v=$("view");({home,tugas,kka:kkaView,dtha:()=>docView("dtha",dthaDoc,"Daftar Temuan Hasil Audit"),lha:()=>docView("lha",lhaDoc,"Laporan Hasil Audit"),rs:()=>docView("rs",rsDoc,"Routing Slip"),nd:ndView,guide,fp:fpView})[tab](v); window.scrollTo(0,0)}
+function docView(id,fn,title){const v=$("view");v.innerHTML=`<h2>${title}</h2><p class="mu">Disusun otomatis dari data penugasan dan KKA.</p>${NOTE_FIKTIF}<div class="row f" style="margin-bottom:12px">${copyBtn(id)}</div>${fn()}`;wireCopy(id,v.querySelector(".doc"))}
+function ndView(){const v=$("view");v.innerHTML=`<h2>Nota Dinas</h2><p class="mu">Dua nota dinas: Inspektur kepada Inspektur Jenderal, lalu Inspektur Jenderal kepada pimpinan Eselon I.</p>${NOTE_FIKTIF}<h3>1. Inspektur kepada Inspektur Jenderal</h3><div class="row f">${copyBtn("n1")}</div><div id="n1d" style="margin-top:10px">${ndDoc(1)}</div><h3>2. Inspektur Jenderal kepada pimpinan Eselon I</h3><div class="row f">${copyBtn("n2")}</div><div id="n2d" style="margin-top:10px">${ndDoc(2)}</div>`;wireCopy("n1",$("n1d"));wireCopy("n2",$("n2d"))}
+
+function home(v){
+  const sc=S.kka.map(score), tot=sc.reduce((a,b)=>a+b[0],0), max=sc.reduce((a,b)=>a+b[1],0);
+  v.innerHTML=`<h2>Ringkasan</h2><p class="mu">Selamat datang, ${esc(users[cur].name)}. Mulai dari Penugasan, lalu susun KKA.</p>${NOTE_FIKTIF}
+  <div class="grid2"><div class="card"><div class="mu">Jumlah KKA</div><div class="stat">${S.kka.length}</div></div><div class="card"><div class="mu">Butir pemeriksaan terpenuhi</div><div class="stat">${tot}/${max}</div></div><div class="card"><div class="mu">Auditi</div><div style="font-weight:600">${esc(S.meta.auditi)}</div></div></div>
+  <div class="card"><h2>Alur kerja</h2>${flowSvg()}</div>
+  <div class="card"><h2>Daftar KKA</h2>${S.kka.map((k,i)=>{const s=score(k);return `<div class="chk"><span class="badge ${s[0]===s[1]?"okc":""}">${s[0]}/${s[1]}</span><span>${esc(k.no)} – ${esc(k.judul)}</span></div>`}).join("")}<div class="row f" style="margin-top:12px"><button class="p" onclick="tab='kka';nav();render()">Buka KKA</button></div></div>`;
+}
+function flowSvg(){const bx=(x,t1,t2)=>`<rect x="${x}" y="20" width="118" height="64" rx="12" fill="var(--ac2)" stroke="var(--ac)"/><text x="${x+59}" y="48" text-anchor="middle" font-size="13" font-weight="600" fill="var(--tx)">${t1}</text><text x="${x+59}" y="66" text-anchor="middle" font-size="11" fill="var(--mu)">${t2}</text>`;
+  const ar=x=>`<path d="M${x} 52h16" stroke="var(--mu)" stroke-width="2"/><path d="M${x+16} 52l-6-5v10z" fill="var(--mu)"/>`;
+  return `<svg viewBox="0 0 760 104" width="100%" role="img" aria-label="Alur: Penugasan, KKA, Periksa, DTHA, LHA, Nota Dinas">${bx(4,"Penugasan","identitas, tim")}${ar(124)}${bx(142,"Susun KKA","5 unsur temuan")}${ar(262)}${bx(280,"Periksa","14 butir")}${ar(400)}${bx(418,"DTHA","daftar temuan")}${ar(538)}${bx(556,"LHA","laporan")}<text x="680" y="56" font-size="22" fill="var(--mu)">→</text><text x="700" y="52" font-size="12" fill="var(--tx)">Nota</text><text x="700" y="68" font-size="12" fill="var(--tx)">Dinas</text></svg><p class="mu">Routing slip mencatat proses penyusunan dan penelaahan laporan.</p>`}
+
+const FIELDS=[["auditi","Nama auditi"],["e1","Unit Eselon I"],["kementerian","Kementerian/lembaga"],["alamat","Alamat auditi"],["tahun","Tahun audit"],["st_no","Nomor surat tugas"],["st_tgl","Tanggal surat tugas"],["pka","Nomor PKA"],["kartu","Nomor kartu penugasan"],["sasaran","Sasaran audit"],["periode","Masa yang diaudit"],["tanggal_susun","Tanggal penyusunan KKA"],["disusun","Disusun oleh"],["direviu","Direviu oleh"],["kepala_e1","Pejabat Eselon I tujuan rekomendasi"],["lha_no","Nomor LHA (MERAPI)"],["lha_tgl","Tanggal LHA"],["dasar","Dasar audit"],["tujuan_audit","Tujuan audit"],["ruang","Ruang lingkup"],["standar","Standar audit"],["metode","Metode audit"],["waktu","Waktu pelaksanaan"]];
+function tugas(v){
+  v.innerHTML=`<h2>Penugasan</h2><p class="mu">Identitas ini dipakai pada kop KKA, DTHA, LHA, routing slip, dan nota dinas. Perubahan tersimpan otomatis.</p><div class="card"><div class="grid2">${FIELDS.map(f=>`<div><label>${f[1]}</label><input data-k="${f[0]}" value="${esc(S.meta[f[0]])}"></div>`).join("")}</div></div>`;
+  v.querySelectorAll("input[data-k]").forEach(i=>i.oninput=()=>{S.meta[i.dataset.k]=i.value;save()});
+}
+function newK(){const n=S.kka.length+1;return {id:"k"+Date.now(),no:"KKA-"+String(n).padStart(2,"0")+"/"+S.meta.tahun,kode:"",judul:"",pengantar1:"",pengantar2:"",tujuan:{status:"belum dilaksanakan",teks:""},pj:{jabatan:"",nama:"",nip:""},data_intro:"",data_judul:"",data_table:{cols:[],rows:[]},data_sumber:"",kelemahan_intro:"Hasil analisis atas data tersebut menunjukkan perbedaan antara kondisi dan ketentuan sebagai berikut.",seharusnya:"",kenyataannya:"",simpulan:"",kriteria:[{jenis:"pp",nomor_tahun:"",tentang:"",butir:[{pasal:"",ayat:"",bunyi:""}]}],sebab:"",akibat:"",tanggapan:"Belum diperoleh.",rekomendasi:[""]}}
+function kkaView(v){
+  if(ed===null){
+    v.innerHTML=`<h2>Kertas Kerja Audit</h2><p class="mu">Pilih KKA untuk diedit, atau buat yang baru.</p>${NOTE_FIKTIF}<div class="list">${S.kka.map((k,i)=>{const s=score(k);return `<button class="it" data-i="${i}"><b>${esc(k.no)}</b> &nbsp;<span class="${s[0]===s[1]?"okc":"mu"}">${s[0]}/${s[1]} butir terpenuhi</span><br>${esc(k.judul||"(belum berjudul)")}</button>`}).join("")}</div><div class="row f"><button class="p" id="addK">Buat KKA baru</button></div>`;
+    v.querySelectorAll("button.it").forEach(b=>b.onclick=()=>{ed=+b.dataset.i;render()});
+    $("addK").onclick=()=>{S.kka.push(newK());save();ed=S.kka.length-1;render()};
+    return;
+  }
+  const k=S.kka[ed], bind=(sel,obj,key)=>{const e=v.querySelector(sel);e.oninput=()=>{obj[key]=e.value;save();refresh()}};
+  const tbText=(k.data_table.cols.length?[k.data_table.cols.join(" | ")].concat(k.data_table.rows.map(r=>r.join(" | "))):[]).join("\n");
+  v.innerHTML=`<div class="row f" style="margin-bottom:8px"><button id="bk">‹ Daftar KKA</button><button id="pv">Lihat dokumen</button><button class="d" id="del">Hapus KKA</button></div><h2>${esc(k.no)}</h2>
+  <div class="card"><h3 style="margin-top:0">Periksa KKA</h3><div id="chk"></div></div>
+  <div class="card"><h3 style="margin-top:0">Judul temuan</h3><textarea id="f_judul" style="min-height:70px">${esc(k.judul)}</textarea><div class="mu">Satu kalimat negatif yang menyebut kriteria yang dilanggar.</div></div>
+  <div class="card"><h3 style="margin-top:0">1. Kondisi</h3>
+   <label>a. Pengantar, paragraf 1 (deduktif: dari umum ke khusus)</label><textarea id="f_p1">${esc(k.pengantar1)}</textarea>
+   <label>a. Pengantar, paragraf 2 (induktif: dari fakta ke simpulan)</label><textarea id="f_p2">${esc(k.pengantar2)}</textarea>
+   <div class="row"><div><label>b. Status tujuan kegiatan</label><select id="f_st">${["akan dilaksanakan","telah dilaksanakan","telah dilaksanakan sebagian","belum dilaksanakan"].map(o=>`<option ${o===k.tujuan.status?"selected":""}>${o}</option>`).join("")}</select></div></div>
+   <label>b. Tujuan kegiatan</label><textarea id="f_tj">${esc(k.tujuan.teks)}</textarea>
+   <label>c. Penanggung jawab kegiatan</label><div class="row"><input id="f_pj1" placeholder="Jabatan" value="${esc(k.pj.jabatan)}"><input id="f_pj2" placeholder="Nama" value="${esc(k.pj.nama)}"><input id="f_pj3" placeholder="NIP (18 digit)" value="${esc(k.pj.nip)}"></div>
+   <label>d. Data: kalimat pengantar tabel</label><textarea id="f_di" style="min-height:60px">${esc(k.data_intro)}</textarea>
+   <label>d. Data: judul tabel</label><input id="f_dj" value="${esc(k.data_judul)}">
+   <label>d. Data: isi tabel (satu baris per baris tabel, kolom dipisah tanda |; baris pertama adalah judul kolom)</label><textarea id="f_tb" style="min-height:130px">${esc(tbText)}</textarea>
+   <label>d. Data: sumber</label><input id="f_ds" value="${esc(k.data_sumber)}">
+   <label>e. Kelemahan: Seharusnya (menurut kriteria)</label><textarea id="f_sh" style="min-height:70px">${esc(k.seharusnya)}</textarea>
+   <label>e. Kelemahan: Kenyataannya (menurut data)</label><textarea id="f_kn" style="min-height:70px">${esc(k.kenyataannya)}</textarea>
+   <label>e. Kelemahan: kalimat simpulan</label><textarea id="f_sm" style="min-height:60px">${esc(k.simpulan)}</textarea></div>
+  <div class="card"><h3 style="margin-top:0">2. Kriteria</h3><div class="mu">Urutkan dari peraturan tertinggi. Huruf dicetak tegak.</div><div id="krs"></div><div class="row f" style="margin-top:8px"><button id="addKr">Tambah peraturan</button></div></div>
+  <div class="card"><h3 style="margin-top:0">3. Sebab, 4. Akibat, 5. Tanggapan</h3><label>Sebab (sebab hakiki)</label><textarea id="f_sb">${esc(k.sebab)}</textarea><label>Akibat</label><textarea id="f_ak">${esc(k.akibat)}</textarea><label>Tanggapan auditi</label><textarea id="f_tg" style="min-height:60px">${esc(k.tanggapan)}</textarea></div>
+  <div class="card"><h3 style="margin-top:0">6. Rekomendasi</h3><div class="mu">Kepada ${esc(S.meta.kepala_e1)} agar, satu butir per baris.</div><textarea id="f_rk" style="min-height:130px">${esc(k.rekomendasi.join("\n"))}</textarea></div>`;
+  const refresh=()=>{ $("chk").innerHTML=check(k).map(c=>`<div class="chk"><span class="badge ${c.p?"okc":(c.w?"":"")}" style="color:${c.p?"var(--ok)":(c.w?"var(--wn)":"var(--no)")}">${c.p?"✓":(c.w?"!":"✕")}</span><span>${esc(c.l)}${!c.p&&c.w?" (peringatan)":""}</span></div>`).join(""); };
+  const krs=()=>{ $("krs").innerHTML=k.kriteria.map((x,i)=>`<div class="kr"><div class="row"><div><label>Jenis peraturan</label><select data-i="${i}" data-f="jenis">${HIER.map(h=>`<option value="${h[0]}" ${h[0]===x.jenis?"selected":""}>${esc(h[1])}</option>`).join("")}</select></div><div><label>Nomor dan tahun</label><input data-i="${i}" data-f="nomor_tahun" value="${esc(x.nomor_tahun)}" placeholder="Peraturan Pemerintah Nomor 60 Tahun 2008"></div></div><label>Tentang</label><input data-i="${i}" data-f="tentang" value="${esc(x.tentang)}">
+   ${x.butir.map((b,j)=>`<div class="row" style="margin-top:8px"><div style="flex:0 1 140px"><input data-i="${i}" data-j="${j}" data-f="pasal" value="${esc(b.pasal)}" placeholder="Pasal 4 huruf f"></div><div style="flex:0 1 130px"><input data-i="${i}" data-j="${j}" data-f="ayat" value="${esc(b.ayat)}" placeholder="Ayat (1)"></div><div style="flex:1 1 260px"><textarea data-i="${i}" data-j="${j}" data-f="bunyi" style="min-height:150px" placeholder="Bunyi pasal dan ayat, persis dari naskah resmi. Untuk butir huruf, tulis satu butir per baris: a.[tab]bunyi">${esc(b.bunyi)}</textarea></div><button class="g d" data-del="${i}.${j}">Hapus</button></div>`).join("")}
+   <div class="row f" style="margin-top:8px"><button data-addb="${i}">Tambah pasal</button><button class="g d" data-delk="${i}">Hapus peraturan</button></div></div>`).join("");
+   $("krs").querySelectorAll("[data-f]").forEach(e=>{const i=+e.dataset.i,j=e.dataset.j;e.oninput=()=>{const t=j===undefined?k.kriteria[i]:k.kriteria[i].butir[+j];t[e.dataset.f]=e.value;save();refresh()};if(e.tagName==="SELECT")e.onchange=e.oninput});
+   $("krs").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const[i,j]=b.dataset.del.split(".").map(Number);k.kriteria[i].butir.splice(j,1);save();krs();refresh()});
+   $("krs").querySelectorAll("[data-addb]").forEach(b=>b.onclick=()=>{k.kriteria[+b.dataset.addb].butir.push({pasal:"",ayat:"",bunyi:""});save();krs()});
+   $("krs").querySelectorAll("[data-delk]").forEach(b=>b.onclick=()=>{k.kriteria.splice(+b.dataset.delk,1);save();krs();refresh()}); };
+  bind("#f_judul",k,"judul");bind("#f_p1",k,"pengantar1");bind("#f_p2",k,"pengantar2");bind("#f_tj",k.tujuan,"teks");bind("#f_pj1",k.pj,"jabatan");bind("#f_pj2",k.pj,"nama");bind("#f_pj3",k.pj,"nip");bind("#f_di",k,"data_intro");bind("#f_dj",k,"data_judul");bind("#f_ds",k,"data_sumber");bind("#f_sh",k,"seharusnya");bind("#f_kn",k,"kenyataannya");bind("#f_sm",k,"simpulan");bind("#f_sb",k,"sebab");bind("#f_ak",k,"akibat");bind("#f_tg",k,"tanggapan");
+  $("f_st").onchange=e=>{k.tujuan.status=e.target.value;save();refresh()};
+  $("f_tb").oninput=e=>{const L=e.target.value.split("\n").map(s=>s.trim()).filter(Boolean).map(s=>s.split("|").map(c=>c.trim()));k.data_table={cols:L[0]||[],rows:L.slice(1)};save();refresh()};
+  $("f_rk").oninput=e=>{k.rekomendasi=e.target.value.split("\n").filter(s=>s.trim());save();refresh()};
+  $("addKr").onclick=()=>{k.kriteria.push({jenis:"permen",nomor_tahun:"",tentang:"",butir:[{pasal:"",ayat:"",bunyi:""}]});save();krs();refresh()};
+  $("bk").onclick=()=>{ed=null;render()}; $("del").onclick=()=>{if(confirm("Hapus KKA ini? Tindakan ini tidak dapat dibatalkan.")){S.kka.splice(ed,1);save();ed=null;render()}};
+  $("pv").onclick=()=>{v.innerHTML=`<div class="row f" style="margin-bottom:12px"><button id="bk2">‹ Kembali ke editor</button>${copyBtn("kd")}</div>${kkaDoc(k)}`;$("bk2").onclick=()=>render();wireCopy("kd",v.querySelector(".doc"))};
+  krs();refresh();
+}
+
+function guide(v){v.innerHTML=`<h2>Panduan singkat</h2><div class="card"><ol style="padding-left:20px;line-height:1.8"><li>Masuk dengan NIP 18 digit dan kata sandi. Contoh: NIP 198001012005011001, kata sandi 123.</li><li>Buka <b>Penugasan</b> dan isi identitas audit, tim, dan nomor surat tugas.</li><li>Buka <b>KKA</b>, lalu pilih <b>Buat KKA baru</b>. Isi judul, kondisi, kriteria, sebab, akibat, dan rekomendasi.</li><li>Perhatikan kotak <b>Periksa KKA</b>. Tanda ✕ berarti ada butir yang belum terpenuhi.</li><li>Ganti seluruh bunyi kriteria dengan kutipan persis dari naskah resmi. Peringatan kuning akan hilang setelah itu.</li><li>Buka <b>DTHA</b>, <b>LHA</b>, <b>Routing Slip</b>, dan <b>Nota Dinas</b>. Isinya tersusun otomatis dari KKA.</li><li>Gunakan <b>Salin teks dokumen</b> untuk memindahkan isi ke Word.</li></ol></div>
+<div class="card"><h3 style="margin-top:0">Hal yang perlu Anda ketahui</h3><ul style="padding-left:20px;line-height:1.8"><li>Data disimpan di peramban ini saja. Salin dokumen penting ke tempat lain.</li><li>Fitur lupa kata sandi hanya contoh tampilan; belum ada email yang terkirim.</li><li>Hierarki peraturan perundang-undangan diatur dalam Pasal 7 ayat (1) UU 12/2011. Pasal 8 mengatur jenis peraturan lain, termasuk peraturan menteri.</li><li>Format dokumen mengikuti struktur Lampiran 12, 14, 15, 20, dan 23 Perirjen P.04/2017. Format nota dinas belum ditemukan pada naskah yang terbaca.</li></ul></div>`}
+
+const TUGAS=[["Tulis masalahmu","Tulis sendiri cara sekarang, rumusan masalah, syarat solusi, hasil minimal, dan hipotesis.","Cara sekarang: KKA disusun manual di Word, format tiap auditor berbeda, dan kriteria dicari satu per satu.\nRumusan masalah: Auditor muda sulit menyusun KKA yang lengkap (kondisi, kriteria, sebab, akibat, rekomendasi) dengan format yang seragam.\nSyarat solusi: Memakai format resmi, kriteria berurutan menurut hierarki, mudah dipakai orang non-teknis.\nHasil minimal: Satu KKA dapat disusun dan diperiksa otomatis.\nHipotesis: Pemeriksa otomatis mengurangi revisi dari pengendali teknis."],
+["Minta Claude membantu","Minta Claude membantu masalah dan hipotesismu, lalu balas pakai argumenmu sendiri.","Tempel catatan percakapan: tantangan Claude dan jawabanmu."],
+["Minta 5 cara yang beda","Minta Claude memberi 5 cara dengan cara kerja berbeda yang memenuhi syarat utama.","Tempel lima alternatif (misalnya templat Word, lembar kerja, formulir web, aplikasi pemeriksa, dan asisten percakapan)."],
+["Pilih cara dan tulis rencana","Pilih satu cara (boleh gabungan), lalu tulis rencana satu halaman.","Cara terpilih: aplikasi web berisi formulir KKA dan pemeriksa otomatis. Alasan: ... (tulis dengan kata-katamu)."],
+["Wawancara dengan Claude Code","Tempel rencana ke Claude Code, lalu jawab pertanyaannya sebelum mulai membangun.","Tempel pertanyaan Claude Code dan jawabanmu."],
+["Bangun versi kecil","Buat fitur utama dengan Claude Code sampai aplikasinya bisa dibuka lewat tautan publik.","Tautan aplikasi: (tempel tautan publik setelah dibagikan)."],
+["Uji, pilih, perbaiki","Minta orang lain mencoba, catat di Gap Log, putuskan tiap temuan, lalu perbaiki salah satunya.","Isi Gap Log di bawah dari hasil uji nyata."]];
+function fpView(v){
+  v.innerHTML=`<h2>Final Project</h2><p class="mu">Lembar kerja untuk tujuh langkah Tugas Individu. Draf awal hanya contoh; tulis ulang dengan kata-katamu. Batas pengumpulan: 19 Desember 2026, 23.59 WIB.</p>
+  ${TUGAS.map((t,i)=>`<div class="card"><h3 style="margin-top:0">${i+1}. ${t[0]}</h3><div class="mu">${t[1]}</div><textarea data-fp="${i}" style="min-height:${i===0?170:90}px">${esc(S.fp[i]!==undefined?S.fp[i]:t[2])}</textarea></div>`).join("")}
+  <div class="card"><h3 style="margin-top:0">Gap Log</h3><div class="mu">Catat apa yang membingungkan penguji, lalu putuskan tindakannya. Baris di bawah masih kosong: isi dari pengujian nyata.</div>
+  <table class="t"><tr><th>Penguji</th><th>Hal yang membingungkan</th><th>Keputusan</th><th></th></tr>${S.gap.map((g,i)=>`<tr><td><input data-g="${i}.0" value="${esc(g[0])}"></td><td><input data-g="${i}.1" value="${esc(g[1])}"></td><td><select data-g="${i}.2">${["Perbaiki sekarang","Tunda","Tidak diubah"].map(o=>`<option ${g[2]===o?"selected":""}>${o}</option>`).join("")}</select></td><td><button class="g d" data-gd="${i}">Hapus</button></td></tr>`).join("")}</table><div class="row f" style="margin-top:10px"><button id="addG">Tambah baris</button></div></div>
+  <div class="card"><h3 style="margin-top:0">Bonus opsional</h3>
+   <div class="chk"><input type="checkbox" id="b1" ${S.bonus.repo?"checked":""} style="width:22px;min-height:22px"><label for="b1" style="margin:0;color:var(--tx)">Repo GitHub (+3): kode tersimpan di repo. Perlu akun Anda.</label></div>
+   <div class="chk"><span class="okc badge">✓</span><span>Visualisasi solusi (+3): diagram alur pada tab Ringkasan, dengan keterangan.</span></div>
+   <div class="chk"><span class="okc badge">✓</span><span>Panduan pemakaian (+2): tab Panduan.</span></div>
+   <div class="chk"><input type="checkbox" id="b2" ${S.bonus.uji?"checked":""} style="width:22px;min-height:22px"><label for="b2" style="margin:0;color:var(--tx)">Diuji ke minimal 3 orang (+2): centang setelah tiga orang benar-benar mencoba.</label></div>
+   <div class="note">Bonus dihitung bila aplikasi minimal berfungsi sebagian. Tempel bukti di slide Bukti Bonus.</div></div>`;
+  v.querySelectorAll("[data-fp]").forEach(t=>t.oninput=()=>{S.fp[t.dataset.fp]=t.value;save()});
+  v.querySelectorAll("[data-g]").forEach(t=>{t.oninput=t.onchange=()=>{const[i,j]=t.dataset.g.split(".").map(Number);S.gap[i][j]=t.value;save()}});
+  v.querySelectorAll("[data-gd]").forEach(b=>b.onclick=()=>{S.gap.splice(+b.dataset.gd,1);save();render()});
+  $("addG").onclick=()=>{S.gap.push(["","","Perbaiki sekarang"]);save();render()};
+  $("b1").onchange=e=>{S.bonus.repo=e.target.checked;save()}; $("b2").onchange=e=>{S.bonus.uji=e.target.checked;save()};
+}
+</script>
+</body>
+</html>
