@@ -12,6 +12,12 @@ Aplikasi web satu halaman untuk menyusun Kertas Kerja Audit (KKA), lalu menghasi
 5. Lihat kotak **Periksa KKA**. Tanda ✕ berarti ada butir yang belum terpenuhi.
 6. Buka tab **DTHA**, **LHA**, **Routing Slip**, **Nota Dinas**, lalu pakai **Salin teks dokumen**.
 
+## Mengunggah data dan kriteria (agar tidak mengetik ulang)
+- **Data tabel:** di editor KKA, bagian d, unggah berkas `.csv`, `.tsv`, `.txt`, atau `.xlsx` (sheet pertama). Atau salin sel dari Excel lalu tempel ke kotak isi tabel.
+- **Kriteria:** di editor KKA, bagian Impor kriteria, unggah naskah peraturan berformat teks (`.txt`) atau tempel teks dari PDF atau Word. Aplikasi memecahnya per pasal dan ayat (baris yang hanya berisi "Pasal N"), lalu Anda mencentang pasal yang dipakai. Bunyi yang masuk sama dengan teks naskah Anda.
+- **Pindah perangkat:** simpan satu KKA ke `.json` dan muat kembali dari berkas itu.
+- Membaca `.xlsx` memuat pustaka dari internet (jsDelivr), jadi butuh koneksi. Berkas PDF dan Word belum bisa diunggah langsung: salin teksnya lalu tempel.
+
 ## Isi repo
 - `app/index.html`: aplikasi lengkap, tanpa server.
 - `src/data.py`: data contoh (fiktif) sebagai sumber tunggal.
