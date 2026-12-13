@@ -18,6 +18,9 @@ Aplikasi web satu halaman untuk menyusun Kertas Kerja Audit (KKA), lalu menghasi
 - **Pindah perangkat:** simpan satu KKA ke `.json` dan muat kembali dari berkas itu.
 - Membaca `.xlsx` memuat pustaka dari internet (jsDelivr), jadi butuh koneksi. Berkas PDF dan Word belum bisa diunggah langsung: salin teksnya lalu tempel.
 
+## Mengunduh dokumen
+Pada tab KKA (Lihat dokumen), DTHA, LHA, Routing Slip, dan Nota Dinas ada tombol **Unduh Word (.doc)** dan **Simpan PDF**. Berkas .doc dapat dibuka di Word; format tabel dan butirnya perlu dicek ulang di Word Anda. Untuk PDF, pilih "Simpan sebagai PDF" pada jendela cetak peramban.
+
 ## Isi repo
 - `app/index.html`: aplikasi lengkap, tanpa server.
 - `src/data.py`: data contoh (fiktif) sebagai sumber tunggal.

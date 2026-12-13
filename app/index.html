@@ -34,6 +34,8 @@ main{max-width:960px;margin:0 auto;padding:12px 16px 80px}
 .chk{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:15px}.chk:last-child{border:0}
 .badge{display:inline-block;min-width:22px;font-weight:700}
 .doc{background:#fff;color:#000;font:12pt/1.45 Arial,Helvetica,sans-serif;padding:28px;border-radius:12px;border:1px solid var(--ln);overflow-x:auto}
+.about{background:var(--ac2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:14px;line-height:1.5}.about ul{margin:6px 0 6px 18px;padding:0}
+@media print{header.top,#nav,.row.f,.note,#view>h2,#view>.mu,#view>h3{display:none!important}body{background:#fff}.doc{border:0;padding:0}}
 .doc *{font-style:normal}
 .doc h4{text-align:center;margin:0 0 4px;font-size:12pt}.doc p{margin:6px 0;text-align:justify}.doc .i1{margin-left:22px}.doc .i2{margin-left:44px}
 .doc table{border-collapse:collapse;width:100%;margin:8px 0;font-size:11pt}.doc td,.doc th{border:1px solid #000;padding:4px 6px;vertical-align:top;text-align:left}.doc th{background:#d9d9d9}
@@ -52,6 +54,9 @@ table.t{border-collapse:collapse;width:100%;font-size:14px}table.t td,table.t th
   <div class="card">
     <h1>Lembar KKA</h1>
     <p class="mu">Susun Kertas Kerja Audit, DTHA, LHA, routing slip, dan nota dinas dalam satu tempat.</p>
+    <div class="about"><b>Untuk apa aplikasi ini?</b> Membantu auditor APIP menyusun Kertas Kerja Audit (KKA) temuan secara lengkap dan seragam, mengikuti Perirjen P.04/ITJEN/SETITJEN/OTL/12/2017.
+    <ul><li>Mengisi kondisi, kriteria, sebab, akibat, dan rekomendasi, dengan data dari berkas atau tempelan Excel.</li><li>Memeriksa 13 butir kelengkapan KKA secara otomatis.</li><li>Menghasilkan DTHA, LHA, routing slip, dan nota dinas dari KKA, lalu mengunduhnya sebagai Word atau PDF.</li></ul>
+    <span class="mu">Aplikasi contoh dengan data fiktif; belum untuk data audit sungguhan.</span></div>
     <div id="lg">
       <label for="nip">NIP</label>
       <input id="nip" inputmode="numeric" autocomplete="username" placeholder="18 digit NIP" maxlength="18">
@@ -595,12 +600,15 @@ return `<div class="doc"><h4>${esc(M.kementerian.toUpperCase())}</h4><h4>INSPEKT
 const hg=(lab,txt,lv,b)=>`<p class="hg l${lv}${b?" t":""}"><span><b>${lab}</b></span><span>${b?`<b>${esc(txt)}</b>`:esc(txt)}</span></p>`;
 function bunyiHtml(lab,text){const L=text.split('\n');let h=`<p class="i2"><b>${esc(lab)}:</b> ${esc(L[0])}</p>`;L.slice(1).forEach(x=>{if(x.includes('\t')){const[a,b]=x.split('\t');h+=hg(a,b,3,false).replace('<b>'+esc(a)+'</b>',esc(a))}else h+=`<p class="i2 sm">${esc(x)}</p>`});return h}
 const copyBtn = (id,l="Salin teks dokumen") => `<button id="cp_${id}">${l}</button>`;
+const expBtns=(id)=>`<button id="dl_${id}">Unduh Word (.doc)</button><button id="pr_${id}">Simpan PDF</button>`;
+function toWordHtml(el){const c=el.cloneNode(true);const t0=c.querySelector("table");if(t0)t0.querySelectorAll("tr").forEach(r=>{const cs=r.children;if(cs.length===4){cs[0].setAttribute("nowrap","nowrap");cs[2].setAttribute("nowrap","nowrap");cs[2].setAttribute("width","110");cs[0].setAttribute("width","110")}});c.querySelectorAll(".hg").forEach(h=>{const ind=h.classList.contains("l3")?70:h.classList.contains("l2")?44:h.classList.contains("l1")?22:0;const sp=h.querySelectorAll(":scope>span");const p=document.createElement("p");p.setAttribute("style","margin:4pt 0 4pt "+(ind+28)+"px;text-indent:-28px;text-align:"+(h.classList.contains("t")?"left":"justify"));p.innerHTML=(sp[0]?sp[0].innerHTML:"")+"&emsp;"+(sp[1]?sp[1].innerHTML:sp[0]?"":h.innerHTML);h.replaceWith(p)});return c.innerHTML}
+function wireExport(id,el,name){const d=$("dl_"+id),p=$("pr_"+id);if(d)d.onclick=()=>{try{const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'+name+'</title><style>body{font-family:Arial;font-size:12pt}h4{text-align:center;margin:0 0 4pt;font-size:12pt}p{margin:6pt 0;text-align:justify}table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:4px 6px;vertical-align:top;text-align:left;min-width:75px}th{background:#d9d9d9}.i1{margin-left:22px}.i2{margin-left:44px}.sm{font-size:9pt}*{font-style:normal}</style></head><body>'+toWordHtml(el)+'</body></html>';const b=new Blob(["\ufeff"+html],{type:"application/msword"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name.replace(/[^\w.-]+/g,"_")+".doc";document.body.appendChild(a);a.click();a.remove();d.textContent="Terunduh"}catch(e){d.textContent="Unduhan tidak didukung di sini"}};if(p)p.onclick=()=>{try{window.print()}catch(e){p.textContent="Cetak tidak didukung di sini"}}}
 function wireCopy(id,el){const b=$("cp_"+id); if(b) b.onclick=async()=>{try{await navigator.clipboard.writeText(el.innerText);b.textContent="Tersalin"}catch(e){b.textContent="Pilih teks lalu salin manual"}}}
 const NOTE_FIKTIF = `<div class="note">Seluruh isi contoh bersifat fiktif. Bunyi kriteria berupa parafrase dan wajib diganti dengan kutipan persis dari naskah resmi sebelum dipakai.</div>`;
 
 function render(){const v=$("view");({home,tugas,kka:kkaView,dtha:()=>docView("dtha",dthaDoc,"Daftar Temuan Hasil Audit"),lha:()=>docView("lha",lhaDoc,"Laporan Hasil Audit"),rs:()=>docView("rs",rsDoc,"Routing Slip"),nd:ndView,guide,fp:fpView})[tab](v); window.scrollTo(0,0)}
-function docView(id,fn,title){const v=$("view");v.innerHTML=`<h2>${title}</h2><p class="mu">Disusun otomatis dari data penugasan dan KKA.</p>${NOTE_FIKTIF}<div class="row f" style="margin-bottom:12px">${copyBtn(id)}</div>${fn()}`;wireCopy(id,v.querySelector(".doc"))}
-function ndView(){const v=$("view");v.innerHTML=`<h2>Nota Dinas</h2><p class="mu">Dua nota dinas: Inspektur kepada Inspektur Jenderal, lalu Inspektur Jenderal kepada pimpinan Eselon I.</p>${NOTE_FIKTIF}<h3>1. Inspektur kepada Inspektur Jenderal</h3><div class="row f">${copyBtn("n1")}</div><div id="n1d" style="margin-top:10px">${ndDoc(1)}</div><h3>2. Inspektur Jenderal kepada pimpinan Eselon I</h3><div class="row f">${copyBtn("n2")}</div><div id="n2d" style="margin-top:10px">${ndDoc(2)}</div>`;wireCopy("n1",$("n1d"));wireCopy("n2",$("n2d"))}
+function docView(id,fn,title){const v=$("view");v.innerHTML=`<h2>${title}</h2><p class="mu">Disusun otomatis dari data penugasan dan KKA.</p>${NOTE_FIKTIF}<div class="row f" style="margin-bottom:12px">${copyBtn(id)}${expBtns(id)}</div>${fn()}`;wireCopy(id,v.querySelector(".doc"));wireExport(id,v.querySelector(".doc"),title)}
+function ndView(){const v=$("view");v.innerHTML=`<h2>Nota Dinas</h2><p class="mu">Dua nota dinas: Inspektur kepada Inspektur Jenderal, lalu Inspektur Jenderal kepada pimpinan Eselon I.</p>${NOTE_FIKTIF}<h3>1. Inspektur kepada Inspektur Jenderal</h3><div class="row f">${copyBtn("n1")}${expBtns("n1")}</div><div id="n1d" style="margin-top:10px">${ndDoc(1)}</div><h3>2. Inspektur Jenderal kepada pimpinan Eselon I</h3><div class="row f">${copyBtn("n2")}${expBtns("n2")}</div><div id="n2d" style="margin-top:10px">${ndDoc(2)}</div>`;wireCopy("n1",$("n1d"));wireCopy("n2",$("n2d"));wireExport("n1",$("n1d"),"Nota Dinas Inspektur ke Irjen");wireExport("n2",$("n2d"),"Nota Dinas Irjen ke Kepala E1")}
 
 function home(v){
   const sc=S.kka.map(score), tot=sc.reduce((a,b)=>a+b[0],0), max=sc.reduce((a,b)=>a+b[1],0);
@@ -688,7 +696,7 @@ function kkaView(v){
   $("in_json").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o||typeof o!=="object"||!Array.isArray(o.kriteria))throw new Error("bukan berkas KKA dari aplikasi ini");o.id=k.id;Object.keys(k).forEach(x=>delete k[x]);Object.assign(k,o);save();render()}catch(err){$("js_msg").textContent="Gagal memuat: "+err.message}e.target.value=""};
 
   $("bk").onclick=()=>{ed=null;render()}; $("del").onclick=()=>{if(confirm("Hapus KKA ini? Tindakan ini tidak dapat dibatalkan.")){S.kka.splice(ed,1);save();ed=null;render()}};
-  $("pv").onclick=()=>{v.innerHTML=`<div class="row f" style="margin-bottom:12px"><button id="bk2">‹ Kembali ke editor</button>${copyBtn("kd")}</div>${kkaDoc(k)}`;$("bk2").onclick=()=>render();wireCopy("kd",v.querySelector(".doc"))};
+  $("pv").onclick=()=>{v.innerHTML=`<div class="row f" style="margin-bottom:12px"><button id="bk2">‹ Kembali ke editor</button>${copyBtn("kd")}${expBtns("kd")}</div>${kkaDoc(k)}`;$("bk2").onclick=()=>render();wireCopy("kd",v.querySelector(".doc"));wireExport("kd",v.querySelector(".doc"),k.no||"KKA")};
   krs();refresh();
 }
 
