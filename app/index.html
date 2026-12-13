@@ -35,7 +35,7 @@ main{max-width:960px;margin:0 auto;padding:12px 16px 80px}
 .chk{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:15px}.chk:last-child{border:0}
 .badge{display:inline-block;min-width:22px;font-weight:700}
 .doc{background:#fff;color:#000;font:12pt/1.45 Arial,Helvetica,sans-serif;padding:28px;border-radius:12px;border:1px solid var(--ln);overflow-x:auto}
-.about{background:var(--ac2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:14px;line-height:1.5}.about ul{margin:6px 0 6px 18px;padding:0}
+#login>p{color:#C9D3E6}.about{background:var(--ac2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:14px;line-height:1.5}.about ul{margin:6px 0 6px 18px;padding:0}
 @media print{header.top,#nav,.row.f,.note,#view>h2,#view>.mu,#view>h3{display:none!important}body{background:#fff}.doc{border:0;padding:0}}
 .doc *{font-style:normal}
 .doc h4{text-align:center;margin:0 0 4px;font-size:12pt}.doc p{margin:6px 0;text-align:justify}.doc .i1{margin-left:22px}.doc .i2{margin-left:44px}
@@ -87,11 +87,69 @@ main>h2:first-child{margin-top:4px}
 table.t th{color:var(--mu);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
 .note{border-left:4px solid var(--or)}
 .list button.it:hover{border-color:var(--or)}
+
+/* ===== Tampilan v3 ===== */
+body{background:var(--bg) radial-gradient(1200px 400px at 80% -10%,rgba(249,115,22,.10),transparent 60%) no-repeat}
+.chip{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:rgba(253,186,116,.18);color:#FDBA74;margin-bottom:10px}
+.hero{display:flex;align-items:center;gap:24px;justify-content:space-between;padding:30px 32px}
+.hero-in{position:relative;z-index:1;max-width:560px}.hero h2{font-size:32px;line-height:1.15}
+.hero-ring{position:relative;z-index:1;text-align:center;font-size:13px;color:#C9D3E6}
+.hero-ring .ring{width:104px;height:104px;margin:0 auto 6px}.hero-ring .ring span{width:80px;height:80px;font-size:18px;color:var(--tx)}
+button.or{background:var(--or);border-color:var(--or);color:#14213D;font-weight:700}
+button.gl{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#F6F4EE}
+.ring{flex:0 0 auto;width:60px;height:60px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),color-mix(in srgb,var(--mu) 25%,transparent) 0);display:grid;place-items:center}
+.ring span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--card);font-weight:700;font-size:12px;color:var(--tx)}
+.pbar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--mu) 22%,transparent);overflow:hidden;margin-top:10px}
+.pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--or),var(--ok))}
+h3.sec{font-size:15px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu);margin:22px 0 10px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-bottom:16px}
+.list button.it{display:flex;gap:14px;align-items:center;margin:0;height:auto;padding:14px 16px;border-radius:16px;text-align:left;box-shadow:0 1px 2px rgba(20,33,61,.06)}
+.list button.it:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(20,33,61,.12)}
+.it-t{line-height:1.35}
+main#view{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.doc{box-shadow:0 18px 50px rgba(20,33,61,.18);border:0;padding:44px 52px;max-width:860px;margin:0 auto;border-radius:6px}
+.side{position:relative}
+header.top .who{display:flex;align-items:center;gap:10px;flex:1;justify-content:flex-end}
+.av{display:none}
+#login .lhero{display:none}
+
+@media(min-width:900px){
+  #app[style*="block"]{display:grid!important;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+  .side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#14213D 0%,#1B2E57 100%);color:#F6F4EE;padding:20px 14px;gap:14px;overflow-y:auto}
+  header.top{position:static;background:transparent;box-shadow:none;flex-direction:column;align-items:stretch;gap:16px;padding:0 6px}
+  header.top b{font-size:19px}
+  header.top .who{order:3;flex:0;justify-content:flex-start;background:rgba(255,255,255,.07);border-radius:14px;padding:10px 12px}
+  header.top button{order:4;min-height:38px}
+  .av{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--orl);color:#14213D;font-weight:700;font-size:13px}
+  nav{flex-direction:column;overflow:visible;padding:0;gap:4px;background:transparent}
+  nav button{display:flex;align-items:center;gap:12px;width:100%;justify-content:flex-start;border:0;border-radius:12px;background:transparent;color:#C9D3E6;min-height:44px;padding:0 14px;box-shadow:none;font-weight:500}
+  nav button:hover{background:rgba(255,255,255,.08);color:#fff;box-shadow:none}
+  nav button.on{background:var(--orl);color:#14213D;font-weight:700;box-shadow:0 6px 16px rgba(249,115,22,.28)}
+  main{max-width:1120px;width:100%;padding:28px 36px 80px}
+  main#view:has(.chkcard){display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:20px;align-items:start}
+  main#view:has(.chkcard)>*{grid-column:1}
+  main#view:has(.chkcard)>.chkcard{grid-column:2;grid-row:1 / span 30;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+  #login{display:grid;grid-template-columns:minmax(0,500px) 440px;column-gap:80px;justify-content:center;align-content:center}
+  #login .lhero{display:block;grid-column:1;grid-row:1 / span 2;color:#F6F4EE}
+  #login .card{grid-column:2;grid-row:1}
+  #login>p{grid-column:2;grid-row:2}
+  #login .lhero h2{font-size:40px;line-height:1.12;color:#fff;margin:6px 0 14px}
+  #login .lhero p{color:#C9D3E6;font-size:18px;margin:0 0 26px}
+  .steps{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+  .steps li{display:flex;gap:14px;align-items:center;font-size:17px;color:#F6F4EE}
+  .steps b{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:50%;background:var(--or);color:#14213D}
+}
+
+nav button{display:inline-flex;align-items:center;gap:8px}
+@media(max-width:700px){.hero{flex-direction:column;align-items:flex-start;padding:22px}.hero h2{font-size:26px}.hero-ring{align-self:flex-start}.hero-ring .ring{margin:0 0 6px}}
+@media print{.side{display:none!important}#app[style*="block"]{display:block!important}main{padding:0!important}.doc{box-shadow:none;max-width:none;padding:0}}
 </style>
 </head>
 <body>
 
 <section id="login">
+  <div class="lhero"><span class="chip">Untuk auditor APIP</span><h2>Susun KKA yang lengkap, seragam, dan siap diperiksa.</h2><p>Dari temuan sampai nota dinas, dalam satu aplikasi.</p><ol class="steps"><li><b>1</b><span>Isi KKA dari data dan naskah peraturan Anda</span></li><li><b>2</b><span>Periksa 13 butir kelengkapan secara otomatis</span></li><li><b>3</b><span>Unduh DTHA, LHA, dan nota dinas</span></li></ol></div>
   <div class="card">
     <h1><svg class="logo" width="40" height="40" viewBox="0 0 34 34" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#F97316"/><path d="M10 9h10l4 4v12H10z" fill="#fff"/><path d="M13 19l3 3 6-7" fill="none" stroke="#14213D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Lembar KKA</h1>
     <p class="mu">Susun Kertas Kerja Audit, DTHA, LHA, routing slip, dan nota dinas dalam satu tempat.</p>
@@ -129,8 +187,10 @@ table.t th{color:var(--mu);font-weight:600;font-size:13px;text-transform:upperca
 </section>
 
 <div id="app">
-  <header class="top"><b><svg class="logo" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#F97316"/><path d="M10 9h10l4 4v12H10z" fill="#fff"/><path d="M13 19l3 3 6-7" fill="none" stroke="#14213D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Lembar KKA</b><span class="mu" id="who"></span><button id="btnOut">Keluar</button></header>
+  <aside class="side">
+  <header class="top"><b><svg class="logo" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#F97316"/><path d="M10 9h10l4 4v12H10z" fill="#fff"/><path d="M13 19l3 3 6-7" fill="none" stroke="#14213D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Lembar KKA</b><span class="who"><span class="av" id="av"></span><span class="mu" id="who"></span></span><button id="btnOut">Keluar</button></header>
   <nav id="nav"></nav>
+  </aside>
   <main id="view"></main>
 </div>
 
@@ -541,7 +601,7 @@ $("btnLogin").onclick=()=>{
   const n=digits($("nip").value), u=users[n];
   if(n.length!==18){$("lerr").textContent="NIP harus 18 digit angka. Periksa kembali NIP Anda.";return}
   if(!u||u.pass!==$("pw").value){$("lerr").textContent="NIP atau kata sandi tidak cocok. Coba lagi, atau pilih Lupa kata sandi.";return}
-  cur=n; $("lerr").textContent=""; $("login").style.display="none"; $("app").style.display="block"; $("who").textContent=u.name; nav(); render();
+  cur=n; $("lerr").textContent=""; $("login").style.display="none"; $("app").style.display="block"; $("who").textContent=u.name;$("av").textContent=(u.name||"?").split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase(); nav(); render();
 };
 $("pw").onkeydown=e=>{if(e.key==="Enter")$("btnLogin").click()};
 $("btnForgot").onclick=()=>{
@@ -562,7 +622,8 @@ $("btnReg").onclick=()=>{
 $("btnOut").onclick=()=>{cur=null;$("app").style.display="none";$("login").style.display="block";$("pw").value="";show("lg")};
 
 // ---------- nav ----------
-function nav(){ $("nav").innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${t[0]===tab?"on":""}">${t[1]}</button>`).join("");
+const ICO={"home": "<path d=\"M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z\"/>", "tugas": "<rect x=\"6\" y=\"4\" width=\"12\" height=\"17\" rx=\"2\"/><path d=\"M9 4h6v3H9zM9 12h6M9 16h6\"/>", "kka": "<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5M9 13h6M9 17h6\"/>", "dtha": "<path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/>", "lha": "<path d=\"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z\"/><path d=\"M4 19V5\"/>", "rs": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12h8M13 8l4 4-4 4\"/>", "nd": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/>", "guide": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01\"/>", "fp": "<path d=\"M5 21V4M5 4h11l-2 4 2 4H5\"/>"};const ico=k=>`<svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]||""}</svg>`;
+function nav(){ $("nav").innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${t[0]===tab?"on":""}">${ico(t[0])}<span>${t[1]}</span></button>`).join("");
   $("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;ed=null;nav();render()}); }
 
 // ---------- checker ----------
@@ -640,6 +701,7 @@ return `<div class="doc"><h4>${esc(M.kementerian.toUpperCase())}</h4><h4>INSPEKT
 // ---------- views ----------
 const hg=(lab,txt,lv,b)=>`<p class="hg l${lv}${b?" t":""}"><span><b>${lab}</b></span><span>${b?`<b>${esc(txt)}</b>`:esc(txt)}</span></p>`;
 function bunyiHtml(lab,text){const L=text.split('\n');let h=`<p class="i2"><b>${esc(lab)}:</b> ${esc(L[0])}</p>`;L.slice(1).forEach(x=>{if(x.includes('\t')){const[a,b]=x.split('\t');h+=hg(a,b,3,false).replace('<b>'+esc(a)+'</b>',esc(a))}else h+=`<p class="i2 sm">${esc(x)}</p>`});return h}
+const ring=(a,b)=>`<div class="ring" style="--p:${b?Math.round(a/b*100):0}"><span>${a}/${b}</span></div>`;
 const copyBtn = (id,l="Salin teks dokumen") => `<button id="cp_${id}">${l}</button>`;
 const expBtns=(id)=>`<button id="dl_${id}">Unduh Word (.doc)</button><button id="pr_${id}">Simpan PDF</button>`;
 function toWordHtml(el){const c=el.cloneNode(true);const t0=c.querySelector("table");if(t0)t0.querySelectorAll("tr").forEach(r=>{const cs=r.children;if(cs.length===4){cs[0].setAttribute("nowrap","nowrap");cs[2].setAttribute("nowrap","nowrap");cs[2].setAttribute("width","110");cs[0].setAttribute("width","110")}});c.querySelectorAll(".hg").forEach(h=>{const ind=h.classList.contains("l3")?70:h.classList.contains("l2")?44:h.classList.contains("l1")?22:0;const sp=h.querySelectorAll(":scope>span");const p=document.createElement("p");p.setAttribute("style","margin:4pt 0 4pt "+(ind+28)+"px;text-indent:-28px;text-align:"+(h.classList.contains("t")?"left":"justify"));p.innerHTML=(sp[0]?sp[0].innerHTML:"")+"&emsp;"+(sp[1]?sp[1].innerHTML:sp[0]?"":h.innerHTML);h.replaceWith(p)});return c.innerHTML}
@@ -652,11 +714,11 @@ function docView(id,fn,title){const v=$("view");v.innerHTML=`<h2>${title}</h2><p
 function ndView(){const v=$("view");v.innerHTML=`<h2>Nota Dinas</h2><p class="mu">Dua nota dinas: Inspektur kepada Inspektur Jenderal, lalu Inspektur Jenderal kepada pimpinan Eselon I.</p>${NOTE_FIKTIF}<h3>1. Inspektur kepada Inspektur Jenderal</h3><div class="row f">${copyBtn("n1")}${expBtns("n1")}</div><div id="n1d" style="margin-top:10px">${ndDoc(1)}</div><h3>2. Inspektur Jenderal kepada pimpinan Eselon I</h3><div class="row f">${copyBtn("n2")}${expBtns("n2")}</div><div id="n2d" style="margin-top:10px">${ndDoc(2)}</div>`;wireCopy("n1",$("n1d"));wireCopy("n2",$("n2d"));wireExport("n1",$("n1d"),"Nota Dinas Inspektur ke Irjen");wireExport("n2",$("n2d"),"Nota Dinas Irjen ke Kepala E1")}
 
 function home(v){
-  const sc=S.kka.map(score), tot=sc.reduce((a,b)=>a+b[0],0), max=sc.reduce((a,b)=>a+b[1],0);
-  v.innerHTML=`<div class="hero"><h2>Selamat datang, ${esc(users[cur].name)}</h2><p class="mu">Mulai dari Penugasan, lalu susun KKA. Aplikasi memeriksa kelengkapan dan menyiapkan DTHA, LHA, routing slip, dan nota dinas.</p></div>${NOTE_FIKTIF}
-  <div class="grid2"><div class="card"><div class="mu">Jumlah KKA</div><div class="stat">${S.kka.length}</div></div><div class="card"><div class="mu">Butir pemeriksaan terpenuhi</div><div class="stat">${tot}/${max}</div></div><div class="card"><div class="mu">Auditi</div><div style="font-weight:600">${esc(S.meta.auditi)}</div></div></div>
-  <div class="card"><h2>Alur kerja</h2>${flowSvg()}</div>
-  <div class="card"><h2>Daftar KKA</h2>${S.kka.map((k,i)=>{const s=score(k);return `<div class="chk"><span class="badge ${s[0]===s[1]?"okc":""}">${s[0]}/${s[1]}</span><span>${esc(k.no)} – ${esc(k.judul)}</span></div>`}).join("")}<div class="row f" style="margin-top:12px"><button class="p" onclick="tab='kka';nav();render()">Buka KKA</button></div></div>`;
+  const sc=S.kka.map(score), tot=sc.reduce((a,b)=>a+b[0],0), max=sc.reduce((a,b)=>a+b[1],0), pct=max?Math.round(tot/max*100):0;
+  v.innerHTML=`<div class="hero"><div class="hero-in"><span class="chip">Ringkasan penugasan</span><h2>Selamat datang, ${esc(users[cur].name)}</h2><p class="mu">Mulai dari Penugasan, lalu susun KKA. Aplikasi memeriksa kelengkapan dan menyiapkan DTHA, LHA, routing slip, dan nota dinas.</p><div class="row f" style="margin-top:16px"><button class="p or" onclick="tab='kka';nav();render()">Buka KKA</button><button class="gl" onclick="tab='lha';nav();render()">Lihat LHA</button></div></div><div class="hero-ring">${ring(tot,max)}<span>kelengkapan</span></div></div>${NOTE_FIKTIF}
+  <div class="grid2"><div class="card st"><div class="mu">Jumlah KKA</div><div class="stat">${S.kka.length}</div></div><div class="card st"><div class="mu">Butir wajib terpenuhi</div><div class="stat">${tot}/${max}</div><div class="pbar"><i style="width:${pct}%"></i></div></div><div class="card st"><div class="mu">Auditi</div><div style="font-weight:600;font-size:17px">${esc(S.meta.auditi)}</div></div></div>
+  <h3 class="sec">Daftar KKA</h3><div class="list">${S.kka.map((k,i)=>{const s=score(k);return `<button class="it" onclick="tab='kka';ed=${i};nav();render()">${ring(s[0],s[1])}<span class="it-t"><b>${esc(k.no)}</b><br>${esc(k.judul||"(belum berjudul)")}</span></button>`}).join("")}</div>
+  <div class="card"><h2>Alur kerja</h2>${flowSvg()}</div>`;
 }
 function flowSvg(){const bx=(x,t1,t2)=>`<rect x="${x}" y="20" width="118" height="64" rx="12" fill="var(--ac2)" stroke="var(--ac)"/><text x="${x+59}" y="48" text-anchor="middle" font-size="13" font-weight="600" fill="var(--tx)">${t1}</text><text x="${x+59}" y="66" text-anchor="middle" font-size="11" fill="var(--mu)">${t2}</text>`;
   const ar=x=>`<path d="M${x} 52h16" stroke="var(--mu)" stroke-width="2"/><path d="M${x+16} 52l-6-5v10z" fill="var(--mu)"/>`;
@@ -670,7 +732,7 @@ function tugas(v){
 function newK(){const n=S.kka.length+1;return {id:"k"+Date.now(),no:"KKA-"+String(n).padStart(2,"0")+"/"+S.meta.tahun,kode:"",judul:"",pengantar1:"",pengantar2:"",tujuan:{status:"belum dilaksanakan",teks:""},pj:{jabatan:"",nama:"",nip:""},data_intro:"",data_judul:"",data_table:{cols:[],rows:[]},data_sumber:"",kelemahan_intro:"Hasil analisis atas data tersebut menunjukkan perbedaan antara kondisi dan ketentuan sebagai berikut.",seharusnya:"",kenyataannya:"",simpulan:"",kriteria:[{jenis:"pp",nomor_tahun:"",tentang:"",butir:[{pasal:"",ayat:"",bunyi:""}]}],sebab:"",akibat:"",tanggapan:"Belum diperoleh.",rekomendasi:[""]}}
 function kkaView(v){
   if(ed===null){
-    v.innerHTML=`<h2>Kertas Kerja Audit</h2><p class="mu">Pilih KKA untuk diedit, atau buat yang baru.</p>${NOTE_FIKTIF}<div class="list">${S.kka.map((k,i)=>{const s=score(k);return `<button class="it" data-i="${i}"><b>${esc(k.no)}</b> &nbsp;<span class="${s[0]===s[1]?"okc":"mu"}">${s[0]}/${s[1]} butir terpenuhi</span><br>${esc(k.judul||"(belum berjudul)")}</button>`}).join("")}</div><div class="row f"><button class="p" id="addK">Buat KKA baru</button></div>`;
+    v.innerHTML=`<h2>Kertas Kerja Audit</h2><p class="mu">Pilih KKA untuk diedit, atau buat yang baru.</p>${NOTE_FIKTIF}<div class="list">${S.kka.map((k,i)=>{const s=score(k);return `<button class="it" data-i="${i}">${ring(s[0],s[1])}<span class="it-t"><b>${esc(k.no)}</b> &nbsp;<span class="${s[0]===s[1]?"okc":"mu"}">${s[0]===s[1]?"lengkap":"belum lengkap"}</span><br>${esc(k.judul||"(belum berjudul)")}</span></button>`}).join("")}</div><div class="row f"><button class="p" id="addK">Buat KKA baru</button></div>`;
     v.querySelectorAll("button.it").forEach(b=>b.onclick=()=>{ed=+b.dataset.i;render()});
     $("addK").onclick=()=>{S.kka.push(newK());save();ed=S.kka.length-1;render()};
     return;
@@ -678,7 +740,7 @@ function kkaView(v){
   const k=S.kka[ed], bind=(sel,obj,key)=>{const e=v.querySelector(sel);e.oninput=()=>{obj[key]=e.value;save();refresh()}};
   const tbText=(k.data_table.cols.length?[k.data_table.cols.join(" | ")].concat(k.data_table.rows.map(r=>r.join(" | "))):[]).join("\n");
   v.innerHTML=`<div class="row f" style="margin-bottom:8px"><button id="bk">‹ Daftar KKA</button><button id="pv">Lihat dokumen</button><button class="d" id="del">Hapus KKA</button></div><h2>${esc(k.no)}</h2>
-  <div class="card"><h3 style="margin-top:0">Periksa KKA</h3><div id="chk"></div></div>
+  <div class="card chkcard"><h3 style="margin-top:0">Periksa KKA</h3><div id="chkbar"></div><div id="chk"></div></div>
   <div class="card"><h3 style="margin-top:0">Judul temuan</h3><textarea id="f_judul" style="min-height:70px">${esc(k.judul)}</textarea><div class="mu">Satu kalimat negatif yang menyebut kriteria yang dilanggar.</div></div>
   <div class="card"><h3 style="margin-top:0">1. Kondisi</h3>
    <label>a. Pengantar, paragraf 1 (deduktif: dari umum ke khusus)</label><textarea id="f_p1">${esc(k.pengantar1)}</textarea>
@@ -707,7 +769,7 @@ function kkaView(v){
   <div class="card"><h3 style="margin-top:0">Pindahkan KKA antarperangkat</h3><div class="mu">Simpan KKA ini ke berkas JSON, atau muat dari berkas JSON agar tidak mengetik ulang.</div><div class="row f" style="margin-top:8px"><button id="ex_json">Simpan KKA ini (.json)</button><div><input type="file" id="in_json" accept=".json,application/json"></div></div><div class="mu" id="js_msg"></div></div>
   <div class="card"><h3 style="margin-top:0">3. Sebab, 4. Akibat, 5. Tanggapan</h3><label>Sebab (sebab hakiki)</label><textarea id="f_sb">${esc(k.sebab)}</textarea><label>Akibat</label><textarea id="f_ak">${esc(k.akibat)}</textarea><label>Tanggapan auditi</label><textarea id="f_tg" style="min-height:60px">${esc(k.tanggapan)}</textarea></div>
   <div class="card"><h3 style="margin-top:0">6. Rekomendasi</h3><div class="mu">Kepada ${esc(S.meta.kepala_e1)} agar, satu butir per baris.</div><textarea id="f_rk" style="min-height:130px">${esc(k.rekomendasi.join("\n"))}</textarea></div>`;
-  const refresh=()=>{ $("chk").innerHTML=check(k).map(c=>`<div class="chk"><span class="badge ${c.p?"okc":(c.w?"":"")}" style="color:${c.p?"var(--ok)":(c.w?"var(--wn)":"var(--no)")}">${c.p?"✓":(c.w?"!":"✕")}</span><span>${esc(c.l)}${!c.p&&c.w?" (peringatan)":""}</span></div>`).join(""); };
+  const refresh=()=>{ {const c=check(k),rq=c.filter(x=>!x.w),n=rq.filter(x=>x.p).length;$("chkbar").innerHTML=`<div class="pbar"><i style="width:${rq.length?Math.round(n/rq.length*100):0}%"></i></div><div class="mu" style="margin:6px 0 4px">${n} dari ${rq.length} butir wajib terpenuhi</div>`} $("chk").innerHTML=check(k).map(c=>`<div class="chk"><span class="badge ${c.p?"okc":(c.w?"":"")}" style="color:${c.p?"var(--ok)":(c.w?"var(--wn)":"var(--no)")}">${c.p?"✓":(c.w?"!":"✕")}</span><span>${esc(c.l)}${!c.p&&c.w?" (peringatan)":""}</span></div>`).join(""); };
   const krs=()=>{ $("krs").innerHTML=k.kriteria.map((x,i)=>`<div class="kr"><div class="row"><div><label>Jenis peraturan</label><select data-i="${i}" data-f="jenis">${HIER.map(h=>`<option value="${h[0]}" ${h[0]===x.jenis?"selected":""}>${esc(h[1])}</option>`).join("")}</select></div><div><label>Nomor dan tahun</label><input data-i="${i}" data-f="nomor_tahun" value="${esc(x.nomor_tahun)}" placeholder="Peraturan Pemerintah Nomor 60 Tahun 2008"></div></div><label>Tentang</label><input data-i="${i}" data-f="tentang" value="${esc(x.tentang)}">
    ${x.butir.map((b,j)=>`<div class="row" style="margin-top:8px"><div style="flex:0 1 140px"><input data-i="${i}" data-j="${j}" data-f="pasal" value="${esc(b.pasal)}" placeholder="Pasal 4 huruf f"></div><div style="flex:0 1 130px"><input data-i="${i}" data-j="${j}" data-f="ayat" value="${esc(b.ayat)}" placeholder="Ayat (1)"></div><div style="flex:1 1 260px"><textarea data-i="${i}" data-j="${j}" data-f="bunyi" style="min-height:150px" placeholder="Bunyi pasal dan ayat, persis dari naskah resmi. Untuk butir huruf, tulis satu butir per baris: a.[tab]bunyi">${esc(b.bunyi)}</textarea></div><button class="g d" data-del="${i}.${j}">Hapus</button></div>`).join("")}
    <div class="row f" style="margin-top:8px"><button data-addb="${i}">Tambah pasal</button><button class="g d" data-delk="${i}">Hapus peraturan</button></div></div>`).join("");
