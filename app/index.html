@@ -5,6 +5,7 @@
 <title>Lembar KKA – Penyusun Kertas Kerja Audit</title>
 <meta name="claude:search" content="Aplikasi penyusun Kertas Kerja Audit (KKA) berbahasa Indonesia untuk auditor APIP. Pengguna masuk dengan NIP, mengisi kondisi, kriteria, sebab, akibat, dan rekomendasi, lalu memeriksa KKA dan menghasilkan DTHA, LHA, routing slip, dan nota dinas. Tampilan bersih bergaya aplikasi bawaan; memakai data contoh fiktif.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--tx:#1d1d1f;--mu:#6e6e73;--ln:#d2d2d7;--ac:#0a64d6;--ac2:#e8f1fc;--ok:#1a7f37;--no:#c62828;--wn:#9a6700;--wnb:#fff8e1}
 @media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--tx:#f5f5f7;--mu:#a1a1a6;--ln:#38383a;--ac:#4c9cff;--ac2:#10233b;--ok:#4cc26a;--no:#ff6b6b;--wn:#e3b341;--wnb:#2a2210}}
@@ -46,13 +47,53 @@ main{max-width:960px;margin:0 auto;padding:12px 16px 80px}
 .stat{font-size:30px;font-weight:700}
 table.t{border-collapse:collapse;width:100%;font-size:14px}table.t td,table.t th{border-bottom:1px solid var(--ln);padding:8px;text-align:left;vertical-align:top}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Tampilan baru ===== */
+:root{--bg:#F6F4EE;--card:#fff;--tx:#14213D;--mu:#5B6478;--ln:#E3DED0;--ac:#14213D;--acx:#fff;--ac2:#FDF1E3;--or:#F97316;--orl:#FDBA74;--ok:#1A7F37;--no:#C62828;--wn:#8A5A00;--wnb:#FFF4D6}
+@media(prefers-color-scheme:dark){:root{--bg:#0E1628;--card:#18233D;--tx:#F6F4EE;--mu:#A9B3C7;--ln:#2C3A5A;--ac:#FDBA74;--acx:#14213D;--ac2:#241E1B;--ok:#4CC26A;--no:#FF8A8A;--wn:#E3B341;--wnb:#2A2210}}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3,.stat,header.top b{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.01em}
+h2{font-size:24px}
+button{transition:transform .12s,box-shadow .12s,background .12s}
+button:hover{box-shadow:0 4px 12px rgba(20,33,61,.12)}
+button:active{transform:translateY(1px)}
+button.p{background:var(--ac);border-color:var(--ac);color:var(--acx)}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.card{border-radius:18px;box-shadow:0 1px 2px rgba(20,33,61,.06),0 10px 28px rgba(20,33,61,.06)}
+header.top{background:#14213D;color:#F6F4EE;border:0;box-shadow:0 2px 14px rgba(20,33,61,.25)}
+header.top .mu{color:#C9D3E6}
+header.top button{background:transparent;color:#F6F4EE;border-color:#3B4D78}
+header.top button:hover{background:#1F2F52}
+.logo{display:block;flex:0 0 auto}
+header.top b{display:flex;align-items:center;gap:10px}
+nav{padding:14px 16px;gap:8px}
+nav button{background:var(--card);border-color:var(--ln);font-weight:600;color:var(--tx)}
+nav button:hover{border-color:var(--or)}
+nav button.on{background:var(--orl);border-color:var(--orl);color:#14213D;box-shadow:0 4px 12px rgba(249,115,22,.25)}
+main>h2:first-child{margin-top:4px}
+.hero{background:linear-gradient(135deg,#14213D 0%,#26427A 100%);color:#F6F4EE;border-radius:22px;padding:24px 28px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.55),transparent 65%)}
+.hero h2{color:#F6F4EE;margin:0 0 6px;font-size:28px}.hero .mu{color:#C9D3E6;font-size:15px;margin:0;position:relative;z-index:1}
+.grid2 .card:nth-child(1){border-top:5px solid var(--or)}.grid2 .card:nth-child(2){border-top:5px solid var(--ok)}.grid2 .card:nth-child(3){border-top:5px solid #26427A}
+.stat{font-size:38px;line-height:1.1}
+.chk{align-items:flex-start}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;min-width:26px;border-radius:50%;font-size:14px;background:color-mix(in srgb,currentColor 14%,transparent)}
+.badge.okc,.badge[style*="ok"]{}
+.about{background:var(--ac2);border:1px solid #F5D9B8;border-left:5px solid var(--or)}
+#login{max-width:none;margin:0;min-height:100vh;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 15% 10%,rgba(249,115,22,.35),transparent 40%),linear-gradient(135deg,#14213D 0%,#1F3A6E 60%,#2B4C8C 100%)}
+#login .card{width:100%;max-width:440px;margin:0;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#login h1{display:flex;align-items:center;gap:12px;font-size:30px}
+.kr{background:color-mix(in srgb,var(--ac2) 55%,transparent)}
+table.t th{color:var(--mu);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.note{border-left:4px solid var(--or)}
+.list button.it:hover{border-color:var(--or)}
 </style>
 </head>
 <body>
 
 <section id="login">
   <div class="card">
-    <h1>Lembar KKA</h1>
+    <h1><svg class="logo" width="40" height="40" viewBox="0 0 34 34" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#F97316"/><path d="M10 9h10l4 4v12H10z" fill="#fff"/><path d="M13 19l3 3 6-7" fill="none" stroke="#14213D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Lembar KKA</h1>
     <p class="mu">Susun Kertas Kerja Audit, DTHA, LHA, routing slip, dan nota dinas dalam satu tempat.</p>
     <div class="about"><b>Untuk apa aplikasi ini?</b> Membantu auditor APIP menyusun Kertas Kerja Audit (KKA) temuan secara lengkap dan seragam, mengikuti Perirjen P.04/ITJEN/SETITJEN/OTL/12/2017.
     <ul><li>Mengisi kondisi, kriteria, sebab, akibat, dan rekomendasi, dengan data dari berkas atau tempelan Excel.</li><li>Memeriksa 13 butir kelengkapan KKA secara otomatis.</li><li>Menghasilkan DTHA, LHA, routing slip, dan nota dinas dari KKA, lalu mengunduhnya sebagai Word atau PDF.</li></ul>
@@ -88,7 +129,7 @@ table.t{border-collapse:collapse;width:100%;font-size:14px}table.t td,table.t th
 </section>
 
 <div id="app">
-  <header class="top"><b>Lembar KKA</b><span class="mu" id="who"></span><button id="btnOut">Keluar</button></header>
+  <header class="top"><b><svg class="logo" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#F97316"/><path d="M10 9h10l4 4v12H10z" fill="#fff"/><path d="M13 19l3 3 6-7" fill="none" stroke="#14213D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Lembar KKA</b><span class="mu" id="who"></span><button id="btnOut">Keluar</button></header>
   <nav id="nav"></nav>
   <main id="view"></main>
 </div>
@@ -542,7 +583,7 @@ function check(k){
   ok("Kriteria terisi dan setiap butir menyebut pasal", bt.length>0 && bt.every(b=>(b.pasal||"").trim()));
   ok("Setiap butir menyebut ayat (isi 'Tanpa ayat' bila pasal tidak memiliki ayat)", bt.length>0 && bt.every(b=>(b.ayat||"").trim()));
   const rk=(k.kriteria||[]).map(x=>RANK[x.jenis]||99); ok("Kriteria berurutan menurut hierarki Pasal 7 ayat (1) dan Pasal 8 UU 12/2011", rk.every((v,i)=>i===0||rk[i-1]<=v));
-  ok("Bunyi kriteria sudah berupa kutipan persis (tanpa tanda PARAFRASE)", bt.length>0 && bt.every(b=>!/PARAFRASE|PERLU DIVERIFIKASI/i.test(b.bunyi||"") && (b.bunyi||"").trim()), true);
+  ok("Bunyi kriteria sudah berupa kutipan persis (tanpa tanda PARAFRASE atau belum diverifikasi)", bt.some(b=>(b.bunyi||"").trim()) && bt.every(b=>!/PARAFRASE|PERLU DIVERIFIKASI|Belum diverifikasi/i.test(b.bunyi||"") && (b.bunyi||"").trim()), bt.some(b=>(b.bunyi||"").trim()));
   ok("Sebab terisi", !!(k.sebab||"").trim());
   ok("Akibat terisi", !!(k.akibat||"").trim());
   ok("Rekomendasi ditujukan kepada pejabat Eselon I dan memuat butir", (k.rekomendasi||[]).filter(x=>x.trim()).length>0);
@@ -612,14 +653,14 @@ function ndView(){const v=$("view");v.innerHTML=`<h2>Nota Dinas</h2><p class="mu
 
 function home(v){
   const sc=S.kka.map(score), tot=sc.reduce((a,b)=>a+b[0],0), max=sc.reduce((a,b)=>a+b[1],0);
-  v.innerHTML=`<h2>Ringkasan</h2><p class="mu">Selamat datang, ${esc(users[cur].name)}. Mulai dari Penugasan, lalu susun KKA.</p>${NOTE_FIKTIF}
+  v.innerHTML=`<div class="hero"><h2>Selamat datang, ${esc(users[cur].name)}</h2><p class="mu">Mulai dari Penugasan, lalu susun KKA. Aplikasi memeriksa kelengkapan dan menyiapkan DTHA, LHA, routing slip, dan nota dinas.</p></div>${NOTE_FIKTIF}
   <div class="grid2"><div class="card"><div class="mu">Jumlah KKA</div><div class="stat">${S.kka.length}</div></div><div class="card"><div class="mu">Butir pemeriksaan terpenuhi</div><div class="stat">${tot}/${max}</div></div><div class="card"><div class="mu">Auditi</div><div style="font-weight:600">${esc(S.meta.auditi)}</div></div></div>
   <div class="card"><h2>Alur kerja</h2>${flowSvg()}</div>
   <div class="card"><h2>Daftar KKA</h2>${S.kka.map((k,i)=>{const s=score(k);return `<div class="chk"><span class="badge ${s[0]===s[1]?"okc":""}">${s[0]}/${s[1]}</span><span>${esc(k.no)} – ${esc(k.judul)}</span></div>`}).join("")}<div class="row f" style="margin-top:12px"><button class="p" onclick="tab='kka';nav();render()">Buka KKA</button></div></div>`;
 }
 function flowSvg(){const bx=(x,t1,t2)=>`<rect x="${x}" y="20" width="118" height="64" rx="12" fill="var(--ac2)" stroke="var(--ac)"/><text x="${x+59}" y="48" text-anchor="middle" font-size="13" font-weight="600" fill="var(--tx)">${t1}</text><text x="${x+59}" y="66" text-anchor="middle" font-size="11" fill="var(--mu)">${t2}</text>`;
   const ar=x=>`<path d="M${x} 52h16" stroke="var(--mu)" stroke-width="2"/><path d="M${x+16} 52l-6-5v10z" fill="var(--mu)"/>`;
-  return `<svg viewBox="0 0 760 104" width="100%" role="img" aria-label="Alur: Penugasan, KKA, Periksa, DTHA, LHA, Nota Dinas">${bx(4,"Penugasan","identitas, tim")}${ar(124)}${bx(142,"Susun KKA","5 unsur temuan")}${ar(262)}${bx(280,"Periksa","14 butir")}${ar(400)}${bx(418,"DTHA","daftar temuan")}${ar(538)}${bx(556,"LHA","laporan")}<text x="680" y="56" font-size="22" fill="var(--mu)">→</text><text x="700" y="52" font-size="12" fill="var(--tx)">Nota</text><text x="700" y="68" font-size="12" fill="var(--tx)">Dinas</text></svg><p class="mu">Routing slip mencatat proses penyusunan dan penelaahan laporan.</p>`}
+  return `<svg viewBox="0 0 760 104" width="100%" role="img" aria-label="Alur: Penugasan, KKA, Periksa, DTHA, LHA, Nota Dinas">${bx(4,"Penugasan","identitas, tim")}${ar(124)}${bx(142,"Susun KKA","5 unsur temuan")}${ar(262)}${bx(280,"Periksa","13 butir")}${ar(400)}${bx(418,"DTHA","daftar temuan")}${ar(538)}${bx(556,"LHA","laporan")}<text x="680" y="56" font-size="22" fill="var(--mu)">→</text><text x="700" y="52" font-size="12" fill="var(--tx)">Nota</text><text x="700" y="68" font-size="12" fill="var(--tx)">Dinas</text></svg><p class="mu">Routing slip mencatat proses penyusunan dan penelaahan laporan.</p>`}
 
 const FIELDS=[["auditi","Nama auditi"],["e1","Unit Eselon I"],["kementerian","Kementerian/lembaga"],["alamat","Alamat auditi"],["tahun","Tahun audit"],["st_no","Nomor surat tugas"],["st_tgl","Tanggal surat tugas"],["pka","Nomor PKA"],["kartu","Nomor kartu penugasan"],["sasaran","Sasaran audit"],["periode","Masa yang diaudit"],["tanggal_susun","Tanggal penyusunan KKA"],["disusun","Disusun oleh"],["direviu","Direviu oleh"],["kepala_e1","Pejabat Eselon I tujuan rekomendasi"],["lha_no","Nomor LHA (MERAPI)"],["lha_tgl","Tanggal LHA"],["dasar","Dasar audit"],["tujuan_audit","Tujuan audit"],["ruang","Ruang lingkup"],["standar","Standar audit"],["metode","Metode audit"],["waktu","Waktu pelaksanaan"]];
 function tugas(v){
